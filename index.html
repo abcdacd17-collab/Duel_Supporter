@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>듀얼 LP 계산기</title>
+<meta name="claude:search" content="유희왕 OCG 듀얼용 라이프 포인트 계산기. 단판이나 매치를 고르고, 하늘색과 분홍색의 큰 LP를 누르면 반투명 계산기가 열린다. 실행취소, 매치 스코어, 타이머, LP 로그, 주사위, 코인, 카운터, BGM 재생기, 카드와 덱 이미지 보관함, 친선·대회 전적이 있고 배경색과 다크·라이트 모드를 바꿀 수 있다. Yu-Gi-Oh life point calculator, duel companion.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="듀얼 LP">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1f181c">
+<style>
+/* 구형 브라우저용: CSS 변수, grid, flex gap 미사용. P1=하늘, P2=분홍 */
+@font-face{font-family:LP;font-weight:700;src:url(data:font/woff;base64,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) format("woff")}
+*{-webkit-box-sizing:border-box;box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;color-scheme:dark}
+body{background:#1f181c;color:#f6eee6;font:16px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Roboto,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:#3b2e35;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button:active{background:#59464f}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+button.main{background:#f2e3c8;color:#1f181c;font-weight:700}
+button.main:active{background:#fff}
+button.on{background:#f2e3c8;color:#1f181c}
+input,select{background:#120d10;border:1px solid #6b5761;border-radius:8px;min-height:44px;padding:8px 12px;font-size:16px;width:100%}
+input[type=file]{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;overflow:hidden}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 12px;max-width:40em}
+.dim{color:#c5b3bb;font-size:14px}
+.hide{display:none!important}
+#app{height:100%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#views{-webkit-flex:1 1 0%;flex:1 1 0%;min-height:0;position:relative}
+.view{position:absolute;top:0;right:0;bottom:0;left:0;display:none}
+.view.show{display:block}
+.page{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 16px 32px}
+.in{max-width:1080px;margin:0 auto}
+.row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin:-4px}
+.row>*{margin:4px}
+.grow{-webkit-flex:1 1 0%;flex:1 1 0%}
+section{margin-bottom:36px}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{-webkit-animation:none!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root">
+<div id="app">
+<div id="views">
+
+<style>
+#duel.show{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#field{position:relative;-webkit-flex:1 1 0%;flex:1 1 0%;min-height:0;overflow:hidden}
+#lps{position:absolute;top:0;right:0;bottom:0;left:0;display:-webkit-flex;display:flex}
+.pl{-webkit-flex:1 1 0%;flex:1 1 0%;min-height:0;overflow:hidden;cursor:pointer;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.P #lps{-webkit-flex-direction:column;flex-direction:column}
+.ph{padding:8px 10px 0}
+.ph button{background:transparent;color:inherit;font-weight:700;font-size:20px;padding:4px 10px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ph button:active{background:rgba(128,128,128,.3)}
+.num{-webkit-flex:1 1 0%;flex:1 1 0%;min-height:0;padding-bottom:20px;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font:700 80px/1 LP,"Arial Narrow",sans-serif}
+.num:focus{outline:none}.num:focus-visible{outline:3px solid;outline-offset:-6px}
+#bar{display:-webkit-flex;display:flex;background:#120d10;padding:4px;-webkit-flex:none;flex:none}
+#bar button{margin:2px;padding:2px 12px;background:#2b2126;white-space:nowrap;min-height:50px}
+#bar svg{display:block;width:26px;height:22px;margin:auto}
+#score{-webkit-flex:1 1 0%;flex:1 1 0%;line-height:1.2}
+#score small{display:block;font-size:13px;color:#c5b3bb}
+#score b{font:700 23px/1 LP,"Arial Narrow",sans-serif}
+#tm{font-variant-numeric:tabular-nums;min-width:76px}
+#tm.run{background:#f2e3c8!important;color:#1f181c}
+#tm.end{background:#fff!important;color:#a02463;font-weight:700}
+.sm #bar button{padding:2px 7px;font-size:15px}.sm #bar{padding:4px 2px}.sm #tm{min-width:58px}
+.bg #bar button{min-height:60px;font-size:18px;padding:2px 20px}.bg #score b{font-size:29px}.bg .ph button{font-size:24px}
+.lg{list-style:none;margin:0;padding:0;font-size:15px}
+.lg li{display:-webkit-flex;display:flex;padding:6px 0;border-bottom:1px solid #4a3a42}
+.lg i{font-style:normal;color:#c5b3bb;width:3.4em;-webkit-flex:none;flex:none}
+.lg span{-webkit-flex:1 1 0%;flex:1 1 0%;overflow-wrap:break-word;word-wrap:break-word}
+.lg b{white-space:nowrap;padding-left:8px}
+/* LP 화면 전체를 덮는 반투명 창: 계산기, 단판/매치 선택, 로그 */
+.veil{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;display:none;padding:8px;background:rgba(31,24,28,.85);color:#fff}
+.veil.show{display:-webkit-flex;display:flex}
+.veil button.g{background:rgba(255,255,255,.17);color:#fff}
+.veil button.g2{background:rgba(0,0,0,.36);color:#fff}
+.veil button.g:active,.veil button.g2:active{background:rgba(255,255,255,.4)}
+.veil button.hi{background:#f2e3c8;color:#1f181c}.veil button.fl{background:rgba(255,255,255,.45)}
+#calc{-webkit-flex-direction:column;flex-direction:column}
+#ch{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex:none;flex:none;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+#ct1{-webkit-flex:1 1 0%;flex:1 1 0%;font-weight:700;font-size:20px;padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#cx{margin:3px;padding:8px 36px}.bg #cx{padding:10px 56px;font-size:20px}
+#ex{width:100%;height:76px;background:rgba(0,0,0,.45);border-radius:10px;margin:2px 3px 5px;padding:0 14px;overflow:hidden;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:flex-end;justify-content:flex-end}
+#exw{-webkit-flex:none;flex:none;white-space:nowrap;font:700 60px/1 LP,"Arial Narrow",sans-serif}
+#exr{color:#f2e3c8}
+.r{-webkit-flex:1 1 0%;flex:1 1 0%;min-height:0;display:-webkit-flex;display:flex}
+.r>button{-webkit-flex:1 1 0%;flex:1 1 0%;margin:3px;min-height:0;padding:0 2px;font:700 32px/1 LP,"Arial Narrow",sans-serif}
+.r>button.g2,.r2>button{font:700 17px/1.2 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Roboto,sans-serif}
+.r>button.op{font-size:42px}
+.r>button.g2.op2,.bg .r>button.g2.op2,.st0 .r>button.g2.op2{font-family:LP,"Arial Narrow",sans-serif;font-size:28px}.bg .r>button.g2.op2{font-size:40px}.st0 .r>button.g2.op2{font-size:22px}
+.r2{-webkit-flex:2 1 0%;flex:2 1 0%;min-height:0;display:-webkit-flex;display:flex}
+.r2>div{-webkit-flex:3 1 0%;flex:3 1 0%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.r2>button{-webkit-flex:1 1 0%;flex:1 1 0%;margin:3px;padding:0 2px;min-height:0}
+.r2>button b{display:block;font:700 42px/1 LP,sans-serif}
+.bg .r>button{font-size:46px;margin:5px}.bg .r>button.op{font-size:60px}.bg .r>button.g2,.bg .r2>button{font-size:22px}.bg .r2>button{margin:5px}.bg .r2>button b{font-size:60px}
+.bg #calc{padding:12px}.bg #ct1{font-size:26px}.bg #ex{height:124px;padding:0 24px}
+.st0 .veil{padding:3px}.st0 #ch{-webkit-flex-wrap:nowrap;flex-wrap:nowrap}
+.st0 #ct1{-webkit-flex:0 1 auto;flex:0 1 auto;max-width:30%;font-size:16px;-webkit-order:0;order:0}
+.st0 #ex{-webkit-flex:1 1 0%;flex:1 1 0%;-webkit-order:1;order:1;height:44px;padding:0 12px;margin:2px 3px}
+.st0 #cx{-webkit-order:2;order:2;min-height:38px;padding:2px 24px}
+.st0 .r>button,.st0 .r2>button{margin:2px 3px}.st0 .r>button{font-size:24px}.st0 .r>button.op{font-size:30px}.st0 .r>button.g2{font-size:15px}.st0 .r2>button b{font-size:28px}
+#logv{background:rgba(10,6,8,.5)}
+#logb{background:rgba(31,24,28,.94);border-radius:14px;width:100%;max-width:620px;max-height:100%;margin:auto;padding:14px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#logb h3,.rc h3{font-size:16px;margin:16px 0 4px}
+#pick{z-index:3}
+.veil#pick{background:rgba(31,24,28,.45)}.lt .veil#pick{background:rgba(255,253,254,.45)}
+#pick>div{width:100%;max-width:340px;max-height:100%;margin:auto;padding:12px;border-radius:18px;background:rgba(31,24,28,.85);overflow-y:auto}
+.lt #pick>div{background:rgba(255,253,254,.92)}
+#pick button{display:block;width:100%;min-height:88px;margin:0 0 10px;font-size:17px;line-height:1.35;border-radius:12px}
+#pick button:last-child,#pick button.l{margin-bottom:0}
+#pick b{display:block;font-size:30px;line-height:1.3}
+#pick #cont{min-height:56px;margin:10px 0 0;font-size:16px}
+.bg #pick>div{max-width:400px;padding:16px}.bg #pick button{min-height:112px}.bg #pick b{font-size:36px}.bg #pick #cont{min-height:64px}
+.st0 #pick>div{padding:8px}.st0 #pick button{min-height:62px;padding:4px;margin-bottom:6px}.st0 #pick b{font-size:24px}.st0 #pick button.l{margin:0}.st0 #pick #cont{min-height:42px;margin-top:6px}
+</style>
+<style id="dyn"></style>
+<div id="duel" class="view show">
+  <div id="field">
+  <div id="lps"></div>
+  <div id="calc" class="veil" role="dialog" aria-label="LP 계산기">
+    <div id="ch"><span id="ct1"></span><button id="cx" class="g2">닫기</button><div id="ex" aria-live="polite"><span id="exw"><span id="exl"></span><span id="exr"></span></span></div></div>
+    <div class="r"><button class="g2" data-k="C">모두 지움</button><button class="g2" data-k="B">지움</button><button class="g2" data-k="=LP" id="kset">LP 지정</button><button class="g2 op2" data-k="/" aria-label="절반">÷2</button></div>
+    <div class="r"><button class="g" data-k="7">7</button><button class="g" data-k="8">8</button><button class="g" data-k="9">9</button><button class="g op" data-k="+" id="kplus" aria-label="회복">+</button></div>
+    <div class="r"><button class="g" data-k="4">4</button><button class="g" data-k="5">5</button><button class="g" data-k="6">6</button><button class="g op" data-k="-" id="kminus" aria-label="감소">−</button></div>
+    <div class="r2"><div>
+      <div class="r"><button class="g" data-k="1">1</button><button class="g" data-k="2">2</button><button class="g" data-k="3">3</button></div>
+      <div class="r"><button class="g" data-k="0">0</button><button class="g" data-k="00">00</button><button class="g" data-k="000">000</button></div>
+    </div><button id="eq" class="g" aria-label="계산하기"><b>=</b></button></div>
+  </div>
+  <div id="logv" class="veil" role="dialog" aria-label="LP 로그"><div id="logb"><div class="row"><h2 class="grow" style="margin:4px">LP 로그</h2><button id="logx">닫기</button></div><div id="full"></div></div></div>
+  <div id="pick" class="veil show" role="dialog" aria-label="단판 또는 매치 선택"><div>
+    <button class="g" data-m="1"><b>단판</b></button><button class="g l" data-m="2"><b>매치</b>3판 2선승</button><button id="cont" class="hi hide"></button></div></div>
+  </div>
+  <div id="bar">
+    <button id="logbtn">로그</button>
+    <button id="score"></button>
+    <button id="tm" title="누르면 시작·정지"></button>
+    <button id="undo" aria-label="실행취소" title="실행취소"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15a9 9 0 0 1 18 2M1.500 9.500L5 15.500l6-3"/></svg></button>
+    <button id="redo" aria-label="다시 실행" title="다시 실행"><svg viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a9 9 0 0 0-18 2M24.500 9.500L21 15.500l-6-3"/></svg></button>
+    <button id="end">듀얼 종료</button>
+  </div>
+</div>
+
+<style>
+.die{display:inline-block;width:84px;height:84px;margin:6px}
+.coin{display:inline-block;width:84px;height:84px;margin:6px;border-radius:50%;line-height:76px;text-align:center;font-weight:700;font-size:22px;border:4px solid #f2e3c8}
+.coin.h{background:#f2e3c8;color:#1f181c}.coin.t{background:#1f181c;color:#f2e3c8}
+.stage{min-height:108px;margin:12px 0 4px;text-align:center}
+.two{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -16px}
+.two>section{-webkit-flex:1 1 320px;flex:1 1 320px;padding:0 16px}
+.res{text-align:center;font-weight:700;font-size:18px;min-height:28px}
+.st button{min-width:44px;font-size:20px;padding:4px}
+.st b{display:inline-block;min-width:2.2em;text-align:center;font-size:20px}
+.ct{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:8px}
+.ct .nm{-webkit-flex:1 1 0%;flex:1 1 0%;font-weight:700;overflow-wrap:break-word;word-wrap:break-word}
+.ct button{background:rgba(36,26,32,.14);width:48px;padding:0;font-size:22px;margin-left:4px}
+.ct b{font:700 32px/1 LP,sans-serif;min-width:1.6em;text-align:center}
+</style>
+<div id="tools" class="view page"><div class="in">
+  <div class="two">
+    <section><h2>주사위</h2>
+      <div class="row"><span class="row st" id="dn"></span><button class="main grow" id="roll">굴리기</button></div>
+      <div class="stage" id="dice"></div><div class="res" id="dres" aria-live="polite"></div>
+    </section>
+    <section><h2>코인 토스</h2>
+      <div class="row"><span class="row st" id="cn"></span><button class="main grow" id="toss">던지기</button></div>
+      <div class="stage" id="coins"></div><div class="res" id="cres" aria-live="polite"></div>
+    </section>
+  </div>
+  <div class="two">
+    <section><h2>카운터</h2>
+      <div id="cts"></div>
+      <div class="row"><input class="grow" id="ctn" maxlength="30" placeholder="이름 (예: 마력 카운터)" aria-label="카운터 이름"><button id="cta0"></button><button id="cta1"></button></div>
+    </section>
+    <section><h2>타이머</h2>
+      <p class="dim">듀얼 화면의 시간 버튼으로 시작하고 멈춥니다.</p>
+      <div class="row" id="tps"></div>
+      <div class="row" style="margin-top:4px"><input id="tmin" class="grow" type="number" min="1" max="999" placeholder="직접 입력 (분)" aria-label="타이머 분"><button id="tset">설정</button><button id="trst">처음으로</button></div>
+    </section>
+  </div>
+  <style>
+  #pb{background:#2b2126;border-radius:12px;padding:14px 16px;margin:12px 0}
+  #pbt{font-weight:700;font-size:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  input[type=range]{border:0;background:transparent;padding:0;accent-color:#a6d8f3;min-height:36px}
+  .tl{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-variant-numeric:tabular-nums;font-size:14px}
+  .tl input{-webkit-flex:1 1 0%;flex:1 1 0%;margin:0 10px}
+  #pbb{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center}
+  #pbb button{width:52px;height:52px;padding:0;margin:4px;font-weight:700;position:relative}
+  #pbb svg{display:block;width:24px;height:24px;margin:auto}
+  #pbb em{position:absolute;right:5px;bottom:2px;font:700 14px/1 LP,sans-serif}
+  .sg{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;border-bottom:1px solid #4a3a42;padding:4px 0}
+  .sg button{margin-left:4px}
+  .sg .t{-webkit-flex:1 1 0%;flex:1 1 0%;margin:0;text-align:left;background:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:8px 4px}
+  .sg.cur .t{color:#a6d8f3;font-weight:700}
+  </style>
+  <section><h2>BGM</h2>
+    <div class="row"><input type="file" id="bgmf" accept="audio/*" multiple><label for="bgmf" class="btn main">음악 추가</label><span class="dim grow" id="bgmi"></span></div>
+    <div id="pb">
+      <div id="pbt"></div>
+      <div class="tl"><span id="t1">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="재생 위치"><span id="t2">0:00</span></div>
+      <div id="pbb"><button id="mshuf" aria-label="셔플" title="셔플"></button><button id="mprev" aria-label="이전 곡" title="이전 곡"></button><button id="mplay" class="main"></button><button id="mnext" aria-label="다음 곡" title="다음 곡"></button><button id="mrep"></button></div>
+      <div class="tl"><label for="vol">음량</label><input type="range" id="vol" min="0" max="100"><span id="voln"></span></div>
+    </div>
+    <div id="songs"></div>
+    <audio id="aud"></audio>
+  </section>
+</div></div>
+
+<style>
+.btn{display:inline-block;background:#3b2e35;border-radius:8px;min-height:44px;padding:10px 14px;cursor:pointer}
+.btn.main{background:#f2e3c8;color:#1f181c;font-weight:700}
+input[type=file]:focus+.btn{outline:3px solid #fff}
+.gr{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:14px -5px 0}
+.cd{width:33.333%;padding:5px}
+.w5 .cd{width:25%}.w7 .cd{width:20%}.w10 .cd{width:16.666%}
+#decks .cd{width:50%}.w7 #decks .cd{width:33.333%}.w10 #decks .cd{width:25%}#decks .im{padding-top:100%}
+.cd button{display:block;width:100%;padding:0;background:#120d10;border-radius:6px;overflow:hidden;position:relative}
+.cd .im{display:block;padding-top:146%;background:center/contain no-repeat}
+.cd .s{position:absolute;left:0;top:0;background:#a02463;padding:2px 8px;font-size:14px}
+.cd .n{display:block;font-size:13px;line-height:1.35;padding:5px 6px;height:30px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.empty{border:2px dashed #6b5761;border-radius:10px;padding:32px 18px;margin-top:14px;text-align:center}
+.empty p{margin:0 auto 10px}
+.warn{background:#f2e3c8;color:#1f181c;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.rc{border-bottom:1px solid #4a3a42;padding:6px 0 10px}
+.rt{width:100%;text-align:left;background:none;padding:6px 0;position:relative;padding-right:90px}
+.rt b{font-size:18px}
+.sc{position:absolute;right:0;top:8px;font:700 30px/1 LP,sans-serif}
+.rc .row{margin-top:2px}
+.mm{display:block;font-size:14px;margin-top:6px}
+textarea{display:block;font-family:inherit;font-size:16px;color:inherit;background:#120d10;border:1px solid #6b5761;border-radius:8px;width:100%;padding:10px 12px;resize:vertical}
+.lt textarea{background:#fff;border-color:#a3909a}
+.ed{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:6px -4px}.ed label{-webkit-flex:1 1 200px;flex:1 1 200px;margin:4px;font-size:14px}
+</style>
+<div id="cards" class="view page"><div class="in">
+  <div class="warn hide" id="nostore">이 브라우저에서는 지금 방식으로 열면 저장이 되지 않습니다. 창을 닫기 전에 설정에서 백업을 받아 두세요.</div>
+  <div class="row"><input type="file" id="cadd" accept="image/*" multiple><label for="cadd" class="btn main">카드 이미지 추가</label><input class="grow" id="cfind" placeholder="카드 이름 검색" aria-label="카드 이름 검색" style="min-width:150px"></div>
+  <div class="dim" id="cinfo" style="margin-top:8px"></div>
+  <div class="gr" id="cgrid"></div>
+  <button id="cmore" class="hide" style="width:100%;margin-top:10px">더 보기</button>
+</div></div>
+
+<div id="decks" class="view page"><div class="in">
+  
+  <div class="row"><input type="file" id="dadd" accept="image/*" multiple><label for="dadd" class="btn main">덱 사진 추가</label><input class="grow" id="dfind" placeholder="덱 이름 검색" aria-label="덱 이름 검색" style="min-width:150px"></div>
+  <div class="dim" id="dinfo" style="margin-top:8px"></div>
+  <div class="gr" id="dgrid"></div>
+  <button id="dmore" class="hide" style="width:100%;margin-top:10px">더 보기</button>
+</div></div>
+
+<div id="logs" class="view page"><div class="in"><h2>전적</h2><div class="row" id="rec" style="margin-bottom:10px"></div><div id="arc"></div><datalist id="dkl"></datalist></div></div>
+
+<style>
+.sw{margin-top:8px}
+.sw .cb{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.sw .cb i{display:block;width:56px;height:30px;border-radius:6px;border:1px solid #8d7a84;margin-left:12px}
+.so{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:6px -4px 0}
+.so button{width:44px;height:44px;padding:0;margin:4px;border:1px solid #8d7a84}
+.so button.cur{box-shadow:0 0 0 3px #f6eee6}.lt .so button.cur{box-shadow:0 0 0 3px #241a20}
+.so input{width:64px;height:44px;margin:4px;padding:4px}
+.set{margin-bottom:18px}.set>b{display:block;margin-bottom:4px}
+</style>
+<div id="sets" class="view page"><div class="in">
+  <div class="two">
+    <section><h2>플레이어</h2>
+      <div class="set"><label for="n0">플레이어 1 이름</label><input id="n0" maxlength="16"><div class="sw" data-p="0"></div></div>
+      <div class="set"><label for="n1">플레이어 2 이름</label><input id="n1" maxlength="16"><div class="sw" data-p="1"></div></div>
+      <p class="dim">이름은 페이지를 새로 열면 기본 이름으로 돌아갑니다. 색상은 저장됩니다.</p>
+      <div class="set"><label for="slp">시작 LP</label><input id="slp" type="number" min="1" max="999999"></div>
+      <p class="dim">시작 LP는 다음 듀얼부터 적용됩니다. LP가 홀수일 때 절반은 올림으로 계산합니다.</p>
+    </section>
+    <section><h2>화면</h2>
+      <div class="set"><b>테마</b><div class="row" data-g="ui"><button data-o="d">다크 모드</button><button data-o="l">라이트 모드</button></div></div>
+      <div class="set"><b>화면 방향</b><div class="row" data-g="ori"><button data-o="l">가로</button><button data-o="p">세로</button></div></div>
+      <div class="set row"><button id="full1">전체 화면</button><button id="wake"></button><button id="inst">홈 화면에 바로가기 추가</button></div>
+      <p class="dim" id="wakeh"></p>
+      <h2 style="margin-top:28px">효과음</h2>
+      <div class="set"><div class="row" data-g="ss"><button data-o="-1">끄기</button><button data-o="0">맑은 소리</button><button data-o="2">기계식 소리</button></div></div>
+    </section>
+  </div>
+  <section><h2>저장과 백업</h2>
+      <p id="sinfo"></p>
+      <p class="dim">카드, 덱, 전적은 이 기기의 브라우저 안에만 저장되고 외부로 전송되지 않습니다. 브라우저 데이터를 지우면 함께 사라집니다. 다른 기기로 옮길 때는 백업 파일을 쓰면 됩니다. 백업에는 카드와 덱 이미지, 전적이 들어가고, BGM은 용량이 커서 빠집니다.</p>
+      <div class="row"><button class="main" id="exp">백업 파일 만들기</button><input type="file" id="impf" accept=".json,application/json,text/plain"><label for="impf" class="btn">백업 불러오기</label><button id="wipe">모든 데이터 지우기</button></div>
+  </section>
+  <p class="dim">개인용 비공식 도구이며 KONAMI와 관련이 없습니다.</p>
+</div></div>
+</div>
+
+<style>
+#nav{display:-webkit-flex;display:flex;background:#120d10;-webkit-flex:none;flex:none}
+#nav button{-webkit-flex:1 1 0%;flex:1 1 0%;background:none;border-radius:0;min-height:50px;padding:6px 2px;color:#c5b3bb;border-top:3px solid transparent}
+#nav button.cur{color:#fff;font-weight:700;border-top-color:#f2e3c8}
+#ov{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(10,6,8,.8);z-index:5;display:none;overflow-y:auto;padding:16px}
+#ov.show{display:-webkit-flex;display:flex}
+#dlg{background:#2b2126;border-radius:12px;padding:22px 20px;width:100%;max-width:420px;margin:auto}
+#dlg p{white-space:pre-line}
+#dlg button{width:100%;margin-top:8px}
+#zoom{position:absolute;top:0;right:0;bottom:0;left:0;background:#0d090b;z-index:4;display:none;-webkit-flex-direction:column;flex-direction:column}
+#zoom.show{display:-webkit-flex;display:flex}
+#zi{-webkit-flex:1 1 0%;flex:1 1 0%;min-height:0;margin:8px;overflow:hidden;position:relative}
+#zin{position:absolute;top:0;left:0;width:100%;height:100%;background:center/contain no-repeat;cursor:zoom-in}
+#zi.big{overflow:auto;-webkit-overflow-scrolling:touch}#zi.big #zin{width:250%;height:250%;cursor:zoom-out}
+#zi.flip{-webkit-transform:rotate(180deg);transform:rotate(180deg)}
+#zt{padding:0 12px 10px;background:#120d10}
+#zt .row{-webkit-justify-content:center;justify-content:center}
+#toast{position:absolute;left:16px;right:16px;top:12px;text-align:center;z-index:9;pointer-events:none;display:none}
+#toast span{display:inline-block;background:#f2e3c8;color:#1f181c;font-weight:700;border-radius:8px;padding:10px 18px}
+</style>
+<div id="nav"><button data-v="duel" class="cur">듀얼</button><button data-v="tools">도구</button><button data-v="cards">카드</button><button data-v="decks">덱</button><button data-v="logs">전적</button><button data-v="sets">설정</button></div>
+</div>
+<div id="zoom" role="dialog" aria-label="이미지 크게 보기"><div id="zi"><div id="zin"></div></div><div id="zt">
+  <div class="row" style="padding:8px 0"><input class="grow" id="zn" maxlength="60" aria-label="이름" style="max-width:420px"></div>
+  <div class="row"><button id="zp">이전</button><button id="znx">다음</button><button id="zf">상대에게 보이기</button><button id="zr">90° 회전</button><button id="zs"></button><button id="zd">삭제</button><button class="main" id="zc">닫기</button></div>
+</div></div>
+<div id="ov" role="dialog" aria-modal="true"><div id="dlg"></div></div>
+<div id="toast" role="status"><span></span></div>
+</div>
+<style>
+/* 화면 크기 구분은 방향 고정(CSS 회전) 때문에 media query 대신 스크립트가 붙이는 클래스로 한다 */
+#root{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;-webkit-transform-origin:0 0;transform-origin:0 0}
+/* 라이트 모드 */
+.lt,.lt body{background:#faf7f8;color:#241a20;color-scheme:light}
+.lt button,.lt .btn{background:#e9dee3}
+.lt button:active{background:#d3c2ca}
+.lt button.main,.lt button.on,.lt .btn.main,.lt #tm.run,.lt #toast span,.lt .warn{background:#33272d!important;color:#fff}
+.lt input,.lt select{background:#fff;border-color:#a3909a}
+.lt input[type=range]{background:transparent}
+.lt .dim,.lt #score small,.lt .lg i{color:#69575f}
+.lt button:focus-visible,.lt input:focus-visible{outline-color:#241a20}
+.lt #bar,.lt #nav{background:#eadfe4}
+.lt #bar button{background:#fff}
+.lt #nav button{background:none;color:#69575f}
+.lt #nav button.cur{color:#241a20;border-top-color:#33272d}
+.lt .lg li,.lt .sg,.lt .rc{border-color:#dccfd5}
+.lt .sg .t,.lt .rt,.lt .ph button{background:none}
+.lt #dlg,.lt #zoom,.lt #zt{background:#faf7f8}
+.lt #pb{background:#f0e7eb}
+.lt .cd button{background:#f0e7eb}
+.lt .cd .s{color:#fff}
+.lt .coin{border-color:#33272d}.lt .coin.h{background:#fff;color:#241a20}.lt .coin.t{background:#33272d;color:#fff}
+.lt .die rect{fill:#fff;stroke:#33272d;stroke-width:3}
+.lt .ct button{background:rgba(128,128,128,.25)}
+.lt .veil{background:rgba(255,253,254,.87);color:#241a20}
+.lt .veil button.g{background:rgba(255,255,255,.62);color:#241a20}
+.lt .veil button.g2{background:rgba(51,39,45,.16);color:#241a20}
+.lt .veil button.g:active,.lt .veil button.g2:active{background:rgba(51,39,45,.35)}
+.lt .veil button.hi{background:#33272d;color:#fff}.lt .veil button.fl{background:rgba(51,39,45,.35)}
+.lt #ex{background:rgba(255,255,255,.6)}.lt #exr{color:#7a1b3c}
+.lt #logb{background:rgba(250,247,248,.96)}
+</style>
+
+
+<script>
+(function(){
+'use strict';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function on(i,f){$(i).addEventListener('click',f)}
+function each(q,f){var l=document.querySelectorAll(q),i;for(i=0;i<l.length;i++)f(l[i],i)}
+function cls(el,c,v){if(v)el.classList.add(c);else el.classList.remove(c)}
+function up(el,a,stop){while(el&&el!==stop){if(el.getAttribute&&el.getAttribute(a)!==null)return el;el=el.parentNode}return null}
+function two(n){return n<10?'0'+n:''+n}
+function rnd(n){ // 0..n-1, 치우침 없는 난수
+  var c=window.crypto||window.msCrypto,b,lim;
+  if(!c||!c.getRandomValues)return Math.floor(Math.random()*n);
+  b=new Uint32Array(1);lim=Math.floor(4294967296/n)*n;
+  do{c.getRandomValues(b)}while(b[0]>=lim);
+  return b[0]%n;
+}
+function uid(){return Date.now().toString(36)+rnd(1e9).toString(36)}
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- 상태 ---------- */
+var KEY='duel-lp-1',lsOK=true,NAMES=['플레이어 1','플레이어 2'];
+function fresh(s){s.lp=[s.start,s.start];s.log=[];s.redo=[];s.t0=Date.now();s.ct=[];return s}
+var S=fresh({names:NAMES.slice(),start:8000,mode:0,m0:0,wins:[0,0],duels:[],arc:[],col:['#a6d8f3','#f8bfd5'],ui:'d',ori:window.innerHeight>window.innerWidth?'p':'l',tau:-1,ss:0,wake:false,nd:1,nc:1,mr:1,ms:false,mv:80,tm:{down:true,len:2400,run:0,acc:0}});
+function num(x){return typeof x==='number'&&isFinite(x)}
+function evs(l){return Array.isArray(l)?l.filter(function(e){return e&&(e.k==='lp'||e.k==='note')}):[]}
+function nduel(d){return {r:d.r===0||d.r===1?d.r:2,lp:[+d.lp[0]||0,+d.lp[1]||0],log:evs(d.log)}}
+function norm(a){ // 전적 한 건 정리. 이전 버전의 듀얼 단위 기록도 변환한다
+  try{
+    var n=[String(a.n[0]),String(a.n[1])],old=!Array.isArray(a.duels),d=old?[nduel(a)]:a.duels.map(nduel);
+    if(!a.id)return null;
+    return {id:String(a.id),d:+a.d||0,ms:+a.ms||0,n:n,mode:a.mode===2?2:1,r:a.r===0||a.r===1?a.r:2,
+      w:old?[a.r===0?1:0,a.r===1?1:0]:[+a.w[0]||0,+a.w[1]||0],title:String(a.title||n[0]+' vs '+n[1]).slice(0,40),kind:a.kind==='t'?'t':'f',memo:String(a.memo||'').slice(0,1000),dk:Array.isArray(a.dk)?[String(a.dk[0]||'').slice(0,40),String(a.dk[1]||'').slice(0,40)]:['',''],duels:d};
+  }catch(e){return null}
+}
+function some(x){return x}
+function adopt(o){
+  if(!o||typeof o!=='object')return;
+  if(num(o.start)&&o.start>0)S.start=o.start;
+  if(Array.isArray(o.arc))S.arc=o.arc.map(norm).filter(some);
+  S.ss=o.snd===false?-1:o.ss===-1||o.ss===2?o.ss:0;if(Array.isArray(o.col)&&/^#[0-9a-f]{6}$/.test(o.col[0])&&/^#[0-9a-f]{6}$/.test(o.col[1]))S.col=[o.col[0],o.col[1]];
+  if(o.ui==='l')S.ui='l';if(o.ori==='l'||o.ori==='p')S.ori=o.ori;if(num(o.tau))S.tau=o.tau;S.wake=!!o.wake;S.ms=!!o.ms;
+  if(o.mr===0||o.mr===1||o.mr===2)S.mr=o.mr;if(o.mv>=0&&o.mv<=100)S.mv=o.mv;
+  if(o.nd>=1&&o.nd<=6)S.nd=o.nd;if(o.nc>=1&&o.nc<=6)S.nc=o.nc;
+  if(o.tm&&num(o.tm.len)&&num(o.tm.acc)&&num(o.tm.run))S.tm={down:!!o.tm.down,len:o.tm.len,run:o.tm.run,acc:o.tm.acc};
+  fresh(S);
+  if((o.mode===1||o.mode===2)&&Array.isArray(o.duels)&&o.lp&&num(o.lp[0])&&num(o.lp[1])){
+    S.mode=o.mode;S.m0=+o.m0||Date.now();S.lp=[o.lp[0],o.lp[1]];S.log=evs(o.log);S.redo=evs(o.redo);S.duels=o.duels.map(nduel);
+    S.wins=[+o.wins[0]||0,+o.wins[1]||0];if(Array.isArray(o.ct))S.ct=o.ct;
+  }
+}
+try{adopt(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){lsOK=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));lsOK=true}catch(e){lsOK=false}}
+save();
+
+/* ---------- 효과음 (직접 합성, 계산 관련 동작과 타이머 알림에만 사용) ---------- */
+var ac=null,bus=null,wet=null,nz=null;
+function rig(c){ // 출력: 컴프레서 + 짧은 잔향
+  var comp=c.createDynamicsCompressor(),rv=c.createConvolver(),n=Math.floor(c.sampleRate*.9),ir=c.createBuffer(2,n,c.sampleRate),ch,i,d,g=c.createGain();
+  for(ch=0;ch<2;ch++){d=ir.getChannelData(ch);for(i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.5)}
+  rv.buffer=ir;g.gain.value=.22;bus=c.createGain();wet=c.createGain();
+  bus.connect(comp);wet.connect(rv);rv.connect(g);g.connect(comp);comp.connect(c.destination);
+  nz=c.createBuffer(1,c.sampleRate,c.sampleRate);d=nz.getChannelData(0);for(i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function env(c,t,v,atk,d,r){var g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+atk);g.gain.exponentialRampToValueAtTime(.0001,t+atk+d);g.connect(bus);if(r)g.connect(wet);return g}
+function osc(c,at,f,f2,v,atk,d,r){var t=c.currentTime+at,o=c.createOscillator();o.frequency.setValueAtTime(f,t);if(f2!==f)o.frequency.exponentialRampToValueAtTime(f2,t+atk+d);o.connect(env(c,t,v,atk,d,r));o.start(t);o.stop(t+atk+d+.02)}
+function bell(c,at,f,v,d){osc(c,at,f,f,v,.006,d,1);osc(c,at,f*2,f*2,v*.22,.004,d*.5,1);osc(c,at,f*3.93,f*3.93,v*.12,.002,d*.16,0)}
+function hiss(c,at,type,f,f2,q,v,atk,d,r){var t=c.currentTime+at,s=c.createBufferSource(),b=c.createBiquadFilter();s.buffer=nz;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f,t);if(f2!==f)b.frequency.exponentialRampToValueAtTime(f2,t+atk+d);s.connect(b);b.connect(env(c,t,v,atk,d,r));s.start(t);s.stop(t+atk+d+.02)}
+var SND=[
+  {click:function(c){osc(c,0,1050,980,.42,.002,.05,0);osc(c,0,2600,2500,.1,.001,.02,0)},
+   up:function(c){bell(c,0,587.3,.2,.7);bell(c,.05,880,.18,.8);bell(c,.1,1174.7,.14,1)},
+   down:function(c){bell(c,0,440,.24,.35);bell(c,.11,293.7,.28,.6);osc(c,.11,120,60,.3,.004,.25,0)}},
+  null, // 이전 버전의 '묵직한 소리' 자리 (저장된 번호 유지용)
+  {click:function(c){hiss(c,0,'highpass',3200,3200,.7,.8,.001,.012,0);hiss(c,.028,'bandpass',1900,1900,2,.6,.001,.014,0)},
+   up:function(c){for(var i=0;i<9;i++)hiss(c,i*.05,'bandpass',1800+i*260,1800+i*260,5,.5,.001,.022,0);bell(c,.47,1568,.14,.7)},
+   down:function(c){for(var i=0;i<9;i++)hiss(c,i*.05,'bandpass',3400-i*280,3400-i*280,5,.5,.001,.022,0);osc(c,.47,150,55,.6,.003,.28,0);hiss(c,.47,'lowpass',700,200,.7,.35,.001,.09,1)}}
+];
+function sfx(k){
+  var A=window.AudioContext||window.webkitAudioContext,s=SND[S.ss];
+  if(!s||!A)return;
+  try{
+    if(!ac){ac=new A();rig(ac)}
+    if(ac.state==='suspended'&&ac.resume)ac.resume();
+    if(k==='alarm'){for(var i=0;i<3;i++){bell(ac,i*.5,880,.28,.45);bell(ac,i*.5+.12,1174.7,.24,.5)}}
+    else s[k](ac);
+  }catch(e){}
+}
+
+/* ---------- 대화상자 ---------- */
+var tt;
+function toast(m){var t=$('toast');t.firstChild.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(function(){t.style.display='none'},2600)}
+var back=null,locked=false;
+function ask(title,text,btns,input,lock){
+  locked=!!lock;
+  back=document.activeElement;
+  $('dlg').innerHTML='<h2>'+esc(title)+'</h2>'+(text?'<p>'+esc(text)+'</p>':'')+(input!==undefined?'<input id="dlgi" maxlength="60" value="'+esc(input)+'">':'')+
+    btns.map(function(b,i){return '<button data-i="'+i+'"'+(b[2]?' class="main"':'')+'>'+esc(b[0])+'</button>'}).join('');
+  $('dlg').onclick=function(e){var b=up(e.target,'data-i',this),v;if(!b)return;v=$('dlgi')?$('dlgi').value:null;shut();b=btns[+b.getAttribute('data-i')];if(b[1])b[1](v)};
+  cls($('ov'),'show',true);
+  if($('dlgi')){$('dlgi').focus();$('dlgi').select();$('dlgi').onkeydown=function(e){if(e.keyCode===13){e.preventDefault();$('dlg').querySelector('.main').click()}}}
+  else $('dlg').querySelector('button').focus();
+}
+function shut(){cls($('ov'),'show',false);if(back&&back.focus)back.focus()}
+on('ov',function(e){if(e.target===this&&!locked)shut()});
+
+/* ---------- 듀얼 ---------- */
+var sel=0,T=[],shown=[S.lp[0],S.lp[1]],anim=[0,0],P=[];
+[0,1].forEach(function(i){
+  var d=document.createElement('div');d.className='pl p'+i;
+  d.innerHTML='<div class="ph"><button title="이름 바꾸기"></button></div><div class="num" role="button" tabindex="0"></div>';
+  $('lps').appendChild(d);
+  P[i]={el:d,nm:d.querySelector('button'),num:d.querySelector('.num')};
+  d.addEventListener('click',function(){copen(i)});
+  P[i].num.addEventListener('keydown',function(e){if(e.keyCode===32||e.keyCode===13){e.preventDefault();e.stopPropagation();copen(i)}});
+  P[i].nm.addEventListener('click',function(e){e.stopPropagation();ask('이름 바꾸기','',[['저장',function(v){v=v.trim().slice(0,16);if(v){S.names[i]=v;save();all()}},1],['닫기']],S.names[i])});
+});
+function fit(){
+  [0,1].forEach(function(i){
+    var b=P[i].num,w=b.clientWidth,h=b.clientHeight,n=Math.max(4,String(shown[i]).length);
+    if(w&&h)b.style.fontSize=Math.max(28,Math.floor(Math.min(w*.9/(n*.5),h*1.15,560)))+'px';
+  });
+  efit();
+}
+function show(i){P[i].num.textContent=shown[i];P[i].num.setAttribute('aria-label',S.names[i]+' LP '+S.lp[i]+', 누르면 계산기')}
+function roll(i){
+  clearInterval(anim[i]);
+  var a=shown[i],b=S.lp[i],t=Date.now();
+  if(a===b||still){shown[i]=b;show(i);fit();return}
+  anim[i]=setInterval(function(){
+    var k=Math.min(1,(Date.now()-t)/600);
+    shown[i]=Math.round(a+(b-a)*k);show(i);
+    if(k===1){clearInterval(anim[i]);fit()}
+  },33);
+}
+function lines(l,n){
+  return '<ul class="lg">'+(l.map(function(e){
+    var p=e.p?1:0,d=e.b-e.a,t=e.ts?new Date(e.ts):null;
+    return '<li><i>'+(t?two(t.getHours())+':'+two(t.getMinutes()):'')+'</i>'+(e.k==='lp'?'<span class="c'+p+'">'+esc(n[p])+' '+(d<0?'−'+(-d):'+'+(+d))+(e.m?' ('+esc(e.m)+')':'')+'</span><b>'+(+e.b)+'</b>':'<span>'+esc(e.m)+'</span>')+'</li>';
+  }).reverse().join('')||'<li>LP 변동이 없습니다.</li>')+'</ul>';
+}
+function result(r,n){return r===2?'무승부':n[r]+' 승리'}
+function duels(l,n){return l.map(function(d,i){return '<h3>'+(i+1)+'번째 듀얼: '+esc(result(d.r,n))+' (LP '+(+d.lp[0])+' 대 '+(+d.lp[1])+')</h3>'+lines(d.log,n)})}
+function paint(){
+  var first=lastMove()<0;
+  [0,1].forEach(function(i){
+    P[i].nm.textContent=S.names[i];show(i);
+  });
+  $('score').innerHTML='<small>'+(S.mode===2?'매치':S.mode?'단판':'스코어')+'</small><b><span class="c0">'+S.wins[0]+'</span> : <span class="c1">'+S.wins[1]+'</span></b>';
+  $('score').setAttribute('aria-label','매치 스코어 '+S.wins[0]+' 대 '+S.wins[1]);
+  $('undo').disabled=first||!S.mode;$('redo').disabled=!S.redo.length||!S.mode;$('end').disabled=$('score').disabled=$('logbtn').disabled=!S.mode;
+  $('full').innerHTML=(S.duels.length?'<h3>진행 중인 듀얼</h3>':'')+lines(S.log,S.names)+duels(S.duels,S.names).reverse().join('');
+}
+
+/* 계산기: 기호를 먼저 고르고 숫자를 넣은 뒤 = 로 적용. T는 항 목록 {o:기호,n:숫자 문자열} */
+function copen(i){if(!S.mode)return;sfx('click');sel=i;T=[];lshut();cls($('calc'),'show',true);cpaint();$('cx').focus()}
+function cshut(){cls($('calc'),'show',false)}
+function value(){
+  var v=S.lp[sel];
+  T.forEach(function(t){
+    if(t.o==='/')v=Math.ceil(v/2);
+    else if(t.n!==''){if(t.o==='=LP')v=+t.n;else v+=(t.o==='-'?-1:1)*t.n}
+    v=Math.max(0,Math.min(999999,v));
+  });
+  return v;
+}
+function text(l){return l.map(function(t){return t.o==='/'?'÷2':t.o==='=LP'?'→'+t.n:(t.o==='-'?'−':'+')+t.n}).join(' ')}
+function ready(){return T.some(function(t){return t.o==='/'||t.n!==''})}
+function cpaint(){
+  $('ct1').textContent=S.names[sel]+' · LP '+S.lp[sel];
+  $('exl').textContent=S.lp[sel]+(T.length?' '+text(T).replace(/→/,'→ '):'');
+  $('exr').textContent=ready()?' = '+value():'';
+  efit();
+}
+function efit(){ // 식을 입력칸 크기에 맞춘다
+  var b=$('ex'),w=$('exw'),cs=window.getComputedStyle(b),h=b.clientHeight,m=b.clientWidth-parseFloat(cs.paddingLeft)*2,f=Math.floor(h*1.08);
+  if(!h)return;w.style.fontSize=f+'px';
+  if(w.offsetWidth>m)w.style.fontSize=Math.max(20,Math.floor(f*m/w.offsetWidth))+'px';
+}
+function press(k){
+  var l=T[T.length-1];
+  if(k==='C')T=[];
+  else if(k==='B'){if(l){if(l.o==='/'||l.n==='')T.pop();else l.n=l.n.slice(0,-1)}}
+  else if(k==='/'){if(l&&l.o!=='/'&&l.n==='')T.pop();T.push({o:'/',n:''})}
+  else if(k==='-'||k==='+'||k==='=LP'){if(l&&l.o!=='/'&&l.n==='')l.o=k;else T.push({o:k,n:''})}
+  else if(!l||l.o==='/')hint();
+  else l.n=(l.n+k).replace(/^0+(?=\d)/,'').slice(0,6);
+  cpaint();
+}
+function hint(){ // 기호를 아직 안 골랐으면 글 대신 +, − 버튼을 잠깐 밝힌다
+  cls($('kplus'),'fl',true);cls($('kminus'),'fl',true);setTimeout(function(){cls($('kplus'),'fl',false);cls($('kminus'),'fl',false)},260);
+}
+$('calc').addEventListener('click',function(e){var b=up(e.target,'data-k',this);if(b){sfx('click');press(b.getAttribute('data-k'))}});
+on('cx',function(){sfx('click');cshut()});
+on('eq',equal);
+function equal(){
+  if(!ready()){sfx('click');if(!T.length)hint();return}
+  var a=S.lp[sel],b=value(),l=T.filter(function(t){return t.o==='/'||t.n!==''});
+  cshut();
+  if(a===b){sfx('click');return}
+  put({k:'lp',p:sel,a:a,b:b,m:l.length>1?text(l):l[0].o==='/'?'절반':l[0].o==='=LP'?'지정':''});
+  S.lp[sel]=b;save();paint();roll(sel);sfx(b<a?'down':'up');
+}
+function put(e){e.ts=Date.now();S.log.push(e);if(e.k==='lp')S.redo=[];save()}
+function lastMove(){for(var i=S.log.length-1;i>=0;i--)if(S.log[i].k==='lp')return i;return -1}
+on('undo',function(){
+  cshut();
+  var i=lastMove(),e;if(i<0)return;
+  e=S.log.splice(i,1)[0];S.redo.push(e);S.lp[e.p]=e.a;save();paint();roll(e.p);
+});
+on('redo',function(){cshut();var e=S.redo.pop();if(!e)return;S.log.push(e);S.lp[e.p]=e.b;save();paint();roll(e.p)});
+on('logbtn',function(){cshut();cls($('logv'),'show',true);$('logx').focus()});
+on('logx',lshut);on('logv',function(e){if(e.target===this)lshut()});
+function lshut(){cls($('logv'),'show',false)}
+
+/* 단판/매치 진행 */
+var resume=S.mode>0&&(S.duels.length>0||lastMove()>=0);
+if(!resume)S.mode=0;
+function picker(){
+  cls($('pick'),'show',!S.mode||resume);cls($('cont'),'hide',!resume);
+  if(resume)$('cont').textContent='이어서 하기 ('+(S.mode===2?'매치 ':'단판 ')+S.wins[0]+' : '+S.wins[1]+', LP '+S.lp[0]+' 대 '+S.lp[1]+')';
+}
+function clearMatch(m){cshut();lshut();resume=false;S.mode=m;S.m0=Date.now();S.wins=[0,0];S.duels=[];fresh(S);S.tm.run=0;S.tm.acc=0;save();all();tick();roll(0);roll(1);picker()}
+$('pick').addEventListener('click',function(e){var b=up(e.target,'data-m',this);if(b)clearMatch(+b.getAttribute('data-m'))});
+on('cont',function(){resume=false;picker();fit();check()});
+function next(){fresh(S);save();all();roll(0);roll(1)}
+function endDuel(r){
+  S.duels.push({r:r,lp:S.lp.slice(),log:S.log});if(r<2)S.wins[r]++;
+  save();
+  if(!check()){next();toast(r===2?'무승부로 처리했습니다':S.names[r]+' 1승')}
+}
+function unEnd(){
+  var d=S.duels.pop();if(!d)return;if(d.r<2)S.wins[d.r]--;
+  S.lp=d.lp.slice();S.log=d.log;S.redo=[];save();all();roll(0);roll(1);
+}
+function check(){
+  var w=S.wins[0]>=S.mode?0:S.wins[1]>=S.mode?1:-1;if(w<0)return false;
+  all();
+  ask(S.names[w]+' 승리!',(S.mode===2?'매치':'단판')+' 스코어 '+S.wins[0]+' : '+S.wins[1]+'\n이 결과를 전적 탭에 기록할까요?',[
+    ['기록',function(){
+      S.arc.unshift({id:uid(),d:Date.now(),ms:Date.now()-S.m0,n:S.names.slice(),mode:S.mode,r:w,w:S.wins.slice(),title:S.names[0]+' vs '+S.names[1],kind:'f',memo:'',dk:['',''],duels:S.duels});
+      clearMatch(0);toast(lsOK?'전적에 기록했습니다':'저장 공간을 쓸 수 없어 창을 닫으면 사라집니다');
+    },1],['기록하지 않음',function(){clearMatch(0)}],['잘못 눌렀어요. 듀얼로 돌아가기',unEnd]],undefined,true);
+  return true;
+}
+on('end',function(){
+  cshut();lshut();
+  var z=[S.lp[0]===0,S.lp[1]===0];
+  ask('듀얼 종료','이번 듀얼의 결과를 고르세요.',[
+    [S.names[0]+' 승리',function(){endDuel(0)},z[1]&&!z[0]],[S.names[1]+' 승리',function(){endDuel(1)},z[0]&&!z[1]],['무승부',function(){endDuel(2)},z[0]&&z[1]],
+    ['결과 없이 LP만 초기화',next],['취소']]);
+});
+on('score',function(){
+  cshut();lshut();
+  var b=[];
+  if(S.duels.length)b.push(['직전 듀얼 결과 취소하기',unEnd]);
+  b.push(['단판/매치 다시 고르기',function(){clearMatch(0)}],['닫기',null,1]);
+  ask('매치 스코어 '+S.wins[0]+' : '+S.wins[1],'다시 고르면 진행 중인 LP와 스코어가 지워집니다.',b);
+});
+document.addEventListener('keydown',function(e){
+  var t=e.target.tagName,k=e.key,c=e.keyCode;
+  if($('ov').classList.contains('show')){if(c===27&&!locked)shut();return}
+  if($('zoom').classList.contains('show')){if(c===27)zclose();else if(t!=='INPUT'&&c===37)zgo(-1);else if(t!=='INPUT'&&c===39)zgo(1);return}
+  if(cur!=='duel'||t==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if($('logv').classList.contains('show')){if(c===27)lshut();return}
+  if(!$('calc').classList.contains('show'))return;
+  if(c===27)cshut();
+  else if(/^[0-9+\/-]$/.test(k)){e.preventDefault();sfx('click');press(k)}
+  else if(k==='Backspace'){e.preventDefault();press('B')}
+  else if(k==='Enter'||k==='='){e.preventDefault();equal()}
+});
+
+/* ---------- 타이머 ---------- */
+var rang=false;
+function used(){return S.tm.acc+(S.tm.run?Math.max(0,Date.now()-S.tm.run):0)}
+function tick(){
+  var m=S.tm,u=used()/1000,s=m.down?Math.max(0,Math.ceil(m.len-u)):Math.floor(u),b=$('tm'),end=m.down&&u>=m.len;
+  b.textContent=two(Math.floor(s/60))+':'+two(s%60);
+  if(end&&m.run){m.acc=m.len*1000;m.run=0;save();if(!rang){rang=true;sfx('alarm');toast('시간이 끝났습니다')}}
+  if(!end)rang=false;
+  cls(b,'run',!!m.run);cls(b,'end',end);
+  b.setAttribute('aria-label',(m.run?'타이머 정지 ':'타이머 시작 ')+b.textContent);
+}
+on('tm',function(){
+  var m=S.tm;
+  if(m.run){m.acc=used();m.run=0}else{if(m.down&&m.acc>=m.len*1000)m.acc=0;m.run=Date.now()}
+  save();tick();
+});
+setInterval(tick,250);
+function setT(down,len){S.tm={down:down,len:len,run:0,acc:0};save();tick();tps();toast(down?len/60+'분으로 맞췄습니다':'스톱워치로 바꿨습니다')}
+function tps(){$('tps').innerHTML=[40,45,50,0].map(function(n){var c=n?S.tm.down&&S.tm.len===n*60:!S.tm.down;return '<button data-n="'+n+'"'+(c?' class="on"':'')+'>'+(n?n+'분':'스톱워치')+'</button>'}).join('')}
+$('tps').addEventListener('click',function(e){var b=up(e.target,'data-n',this);if(b){b=+b.getAttribute('data-n');setT(!!b,b*60||2400)}});
+on('tset',function(){var n=Math.round(+$('tmin').value);if(n>0&&n<1000)setT(true,n*60);else toast('1~999분 사이로 입력하세요')});
+on('trst',function(){S.tm.run=0;S.tm.acc=0;save();tick();toast('타이머를 처음으로 돌렸습니다')});
+
+/* ---------- 주사위, 코인, 카운터 ---------- */
+function die(n,p){
+  var D={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n],bg=p===0?'#0c6f67':p===1?'#a02463':'#f2e3c8',fg=p===undefined?'#1f181c':'#fff';
+  return '<svg class="die" viewBox="0 0 90 90" role="img" aria-label="'+n+'"><rect x="2" y="2" width="86" height="86" rx="14" fill="'+bg+'"/>'+D.map(function(i){return '<circle cx="'+(22+i%3*23)+'" cy="'+(22+Math.floor(i/3)*23)+'" r="'+(n===1?12:8)+'" fill="'+(n===1&&p===undefined?'#a02463':fg)+'"/>'}).join('')+'</svg>';
+}
+function coin(h){return '<span class="coin '+(h?'h':'t')+'">'+(h?'앞':'뒤')+'</span>'}
+var busy={};
+function spin(id,make,draw,done){
+  if(busy[id])return;busy[id]=true;
+  var c=0,iv=setInterval(function(){
+    var r=make();draw(r);
+    if(++c>(still?0:9)){clearInterval(iv);busy[id]=false;done(r)}
+  },60);
+}
+function many(n,f){var a=[];while(n--)a.push(f());return a}
+function d6(){return rnd(6)+1}
+function note(m){put({k:'note',m:m});paint()}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+on('roll',function(){$('dres').textContent='';spin('d',function(){return many(S.nd,d6)},function(r){$('dice').innerHTML=r.map(function(n){return die(n)}).join('')},function(r){
+  $('dres').textContent=r.length>1?'합계 '+sum(r):r[0]+'이(가) 나왔습니다';note('주사위 '+r.join(', ')+(r.length>1?' (합 '+sum(r)+')':''));})});
+on('toss',function(){$('cres').textContent='';spin('c',function(){return many(S.nc,function(){return rnd(2)})},function(r){$('coins').innerHTML=r.map(coin).join('')},function(r){
+  var h=sum(r),t=r.length>1?'앞 '+h+' · 뒤 '+(r.length-h):h?'앞면':'뒷면';$('cres').textContent=t;note('코인 '+t);})});
+function step(id,get,set,lo,hi,unit){
+  var el=$(id);el.innerHTML='<button aria-label="줄이기">−</button><b></b><button aria-label="늘리기">+</button>';
+  function p(){el.querySelector('b').textContent=get()+unit}
+  el.querySelectorAll('button')[0].onclick=function(){set(Math.max(lo,get()-1));p()};
+  el.querySelectorAll('button')[1].onclick=function(){set(Math.min(hi,get()+1));p()};
+  p();return p;
+}
+step('dn',function(){return S.nd},function(v){S.nd=v;save()},1,6,'개');
+step('cn',function(){return S.nc},function(v){S.nc=v;save()},1,6,'개');
+function cts(){
+  $('cts').innerHTML=S.ct.map(function(c,i){return '<div class="ct p'+(c.p?1:0)+'"><span class="nm">'+esc(c.n)+'</span><button data-c="'+i+',-1" aria-label="하나 빼기">−</button><b>'+(+c.v)+'</b><button data-c="'+i+',1" aria-label="하나 더하기">+</button><button data-c="'+i+',0" aria-label="카운터 삭제">×</button></div>'}).join('')||'<p class="dim">이름을 적고 플레이어를 누르면 추가됩니다. 새 듀얼을 시작하면 비워집니다.</p>';
+  $('cta0').textContent=S.names[0];$('cta1').textContent=S.names[1];
+}
+[0,1].forEach(function(i){on('cta'+i,function(){S.ct.push({n:$('ctn').value.trim()||'카운터',p:i,v:1});$('ctn').value='';save();cts()})});
+$('cts').addEventListener('click',function(e){var b=up(e.target,'data-c',this),a;if(!b)return;a=b.getAttribute('data-c').split(',');if(a[1]==='0')S.ct.splice(+a[0],1);else S.ct[+a[0]].v=Math.max(0,S.ct[+a[0]].v+(+a[1]));save();cts()});
+/* ---------- 카드 저장소 (IndexedDB, 안 되면 메모리) ---------- */
+var db=null,mem={},C=[];
+function bad(){cls($('nostore'),'hide',false);info()}
+function open(cb){
+  var r,done=false;
+  function fin(){if(!done){done=true;cb()}}
+  try{
+    r=window.indexedDB.open('duel-cards',2);
+    r.onupgradeneeded=function(){var d=r.result;['meta','img','song','aud'].forEach(function(n){if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})})};
+    r.onsuccess=function(){db=r.result;db.onversionchange=function(){db.close()};if(done){cls($('nostore'),'hide',true);cb()}else fin()};
+    r.onerror=function(e){if(e.preventDefault)e.preventDefault();bad();fin()};
+    setTimeout(function(){if(!done){bad();fin()}},5000);
+  }catch(e){bad();fin()}
+}
+function tx(mode,f,ok,no,st){
+  st=st||['meta','img'];
+  var t;
+  try{t=db.transaction(st,mode);t.oncomplete=function(){if(ok)ok()};t.onabort=t.onerror=function(){if(no){var n=no;no=null;n()}};f(t.objectStore(st[0]),st[1]&&t.objectStore(st[1]),t)}
+  catch(e){if(no)no()}
+}
+function putCard(m,img,ok,no){
+  if(!db){if(img)mem[m.id]=img;ok();return}
+  tx('readwrite',function(a,b){a.put(m);if(img)b.put({id:m.id,d:img})},ok,no||function(){toast('저장하지 못했습니다. 저장 공간을 확인하세요')});
+}
+function getImg(id,cb){
+  if(!db){cb(mem[id]||'');return}
+  var v='';tx('readonly',function(a,b){var r=b.get(id);r.onsuccess=function(){v=r.result?r.result.d:''}},function(){cb(v)},function(){cb('')});
+}
+function nop(){}
+function load(cb){
+  if(!db){cb();return}
+  C=[];tx('readonly',function(a){a.openCursor().onsuccess=function(e){var c=e.target.result;if(c){C.push(c.value);c['continue']()}}},cb,cb);
+}
+function scale(im,max,q,rot){
+  var k=Math.min(1,max/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=document.createElement('canvas'),x=c.getContext('2d');
+  c.width=rot?h:w;c.height=rot?w:h;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  if(rot){x.translate(h,0);x.rotate(Math.PI/2)}
+  x.drawImage(im,0,0,w,h);return c.toDataURL('image/jpeg',q);
+}
+function safeImg(s){return typeof s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(s)}
+var adding=false,G={c:{p:'cards',lim:60,what:'카드'},d:{p:'decks',lim:60,what:'덱'}};
+function has(k){return C.filter(function(c){return (c.g==='d')===(k==='d')})}
+function addFiles(k,list){
+  if(adding){toast('앞의 이미지를 저장하는 중입니다');return}
+  var fs=[].slice.call(list),n=0,fail=0,i=0;if(!fs.length)return;adding=true;
+  function next(){
+    if(i>=fs.length){adding=false;grid();info();toast(n+'장을 추가했습니다'+(fail?' ('+fail+'장 실패)':''));return}
+    var f=fs[i++],u=(window.URL||window.webkitURL).createObjectURL(f),im=new Image();
+    $(k+'info').textContent='저장 중 '+i+' / '+fs.length;
+    function miss(){fail++;URL.revokeObjectURL(u);next()}
+    im.onerror=miss;
+    im.onload=function(){
+      var m,big;
+      try{big=scale(im,k==='d'?2000:1200,.86);m={id:uid(),n:f.name.replace(/\.[^.]+$/,'').slice(0,60),s:false,t:Date.now()+i,th:scale(im,k==='d'?480:300,.8)};if(k==='d')m.g='d'}catch(e){miss();return}
+      putCard(m,big,function(){C.push(m);n++;URL.revokeObjectURL(u);next()},miss);
+    };
+    im.src=u;
+  }
+  next();
+}
+function list(k){
+  var q=$(k+'find').value.trim().toLowerCase();
+  return has(k).filter(function(c){return !q||c.n.toLowerCase().indexOf(q)>=0}).sort(function(a,b){return (b.s?1:0)-(a.s?1:0)||b.t-a.t});
+}
+function tile(c){return '<div class="cd"><button data-id="'+esc(c.id)+'"><span class="im" style="background-image:url('+c.th+')"></span>'+(c.s?'<span class="s">고정</span>':'')+'<span class="n">'+esc(c.n)+'</span></button></div>'}
+function grid1(k){
+  var l=list(k),all=has(k),g=G[k];
+  $(k+'grid').innerHTML=l.slice(0,g.lim).map(tile).join('')||(all.length?'<p style="padding:5px">검색 결과가 없습니다.</p>':
+    '<div class="empty" style="width:100%;margin:5px"><p><b>저장된 '+(k==='d'?'덱이':'카드가')+' 없습니다</b></p><p>'+(k==='d'?'덱 리스트 사진이나 캡처 이미지를 추가해 두세요. 이미지를 눌러 덱 이름을 붙일 수 있습니다.':'해외판 카드를 쓸 때 보여 줄 한글판 이미지를 추가해 두세요. 이 기기에 저장되어 인터넷 없이도 볼 수 있습니다.')+'</p></div>');
+  cls($(k+'more'),'hide',l.length<=g.lim);
+  $(k+'info').textContent=all.length?g.what+' '+all.length+(k==='d'?'개':'종')+' · 누르면 크게 볼 수 있습니다':'';
+}
+function grid(){grid1('c');grid1('d')}
+['c','d'].forEach(function(k){
+  $(k+'add').addEventListener('change',function(){addFiles(k,this.files);this.value=''});
+  $(G[k].p).addEventListener('dragover',function(e){e.preventDefault()});
+  $(G[k].p).addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer)addFiles(k,e.dataTransfer.files)});
+  on(k+'more',function(){G[k].lim+=60;grid1(k)});
+  $(k+'find').addEventListener('input',function(){G[k].lim=60;grid1(k)});
+  $(k+'grid').addEventListener('click',function(e){var b=up(e.target,'data-id',this);if(b)zopen(b.getAttribute('data-id'),list(k))});
+});
+
+var Z=[],zx=0,tok=0;
+function zopen(id,l){Z=l;zx=0;Z.forEach(function(c,i){if(c.id===id)zx=i});cls($('zi'),'flip',false);cls($('zoom'),'show',true);zshow();$('zc').focus()}
+function zshow(){
+  var c=Z[zx],k=++tok;cls($('zi'),'big',false);$('zin').style.backgroundImage='url('+c.th+')';$('zn').value=c.n;$('zs').textContent=c.s?'고정 해제':'맨 위 고정';
+  $('zp').disabled=$('znx').disabled=Z.length<2;
+  getImg(c.id,function(d){if(k===tok&&d)$('zin').style.backgroundImage='url('+d+')'});
+}
+function zname(){var c=Z[zx],v=$('zn').value.trim();if(c&&v&&v!==c.n){c.n=v;putCard(c,null,nop)}}
+function zgo(d){zname();zx=(zx+d+Z.length)%Z.length;zshow()}
+function zclose(){zname();cls($('zoom'),'show',false);tok++;$('zin').style.backgroundImage='none';grid()}
+on('zp',function(){zgo(-1)});on('znx',function(){zgo(1)});on('zc',zclose);
+on('zf',function(){cls($('zi'),'flip',!$('zi').classList.contains('flip'))});
+on('zs',function(){var c=Z[zx];c.s=!c.s;putCard(c,null,nop);this.textContent=c.s?'고정 해제':'맨 위 고정'});
+on('zr',function(){
+  var c=Z[zx];
+  getImg(c.id,function(d){var im=new Image();if(!d)return;im.onload=function(){var b=scale(im,c.g==='d'?2000:1200,.9,true);c.th=scale(im,c.g==='d'?480:300,.8,true);putCard(c,b,function(){if(Z[zx]===c)zshow()})};im.src=d});
+});
+on('zd',function(){
+  var c=Z[zx];
+  ask('이미지 삭제','"'+c.n+'" 이미지를 이 기기에서 지웁니다. 되돌릴 수 없습니다.',[['삭제',function(){
+    function ok(){
+      function not(x){return x.id!==c.id}
+      delete mem[c.id];C=C.filter(not);Z=Z.filter(not);
+      if(Z.length){zx=zx%Z.length;zshow();grid()}else{cls($('zoom'),'show',false);grid()}
+    }
+    if(db)tx('readwrite',function(a,b){a['delete'](c.id);b['delete'](c.id)},ok,function(){toast('삭제하지 못했습니다')});else ok();
+  }],['취소',null,1]]);
+});
+$('zin').addEventListener('click',function(e){
+  var z=$('zi'),b=!z.classList.contains('big'),x=e.offsetX/this.clientWidth,y=e.offsetY/this.clientHeight;
+  cls(z,'big',b);if(b){z.scrollLeft=x*this.clientWidth-z.clientWidth/2;z.scrollTop=y*this.clientHeight-z.clientHeight/2}
+});
+function turn(x,y){return rot===90?[y,-x]:rot===180?[-x,-y]:rot===270?[-y,x]:[x,y]}
+var tx0=null,ty0=0;
+$('zi').addEventListener('touchstart',function(e){tx0=e.touches.length===1?e.touches[0].clientX:null;ty0=e.touches[0].clientY});
+$('zi').addEventListener('touchend',function(e){if(tx0===null)return;var t=e.changedTouches[0],m=turn(t.clientX-tx0,t.clientY-ty0),d=m[0];tx0=null;if(!this.classList.contains('big')&&Math.abs(d)>60&&Math.abs(d)>Math.abs(m[1])&&Z.length>1)zgo((d<0?1:-1)*(this.classList.contains('flip')?-1:1))});
+
+/* ---------- 전적 ---------- */
+var openId='',kf='';
+function sub(a){return result(a.r,a.n)+' · '+(a.mode===2?'매치':'단판')+' · '+(a.kind==='t'?'대회':'친선')+(a.dk[0]||a.dk[1]?' · 덱: '+(a.dk[0]||'미입력')+' 대 '+(a.dk[1]||'미입력'):'')}
+function when(d){d=new Date(d);return d.getFullYear()+'.'+two(d.getMonth()+1)+'.'+two(d.getDate())+' '+two(d.getHours())+':'+two(d.getMinutes())}
+function arc(){
+  var l=S.arc.filter(function(a){return !kf||a.kind===kf}),c=[0,0,0];l.forEach(function(a){c[a.r]++});
+  $('rec').innerHTML=[['','전체'],['f','친선'],['t','대회']].map(function(k){return '<button data-f="'+k[0]+'"'+(kf===k[0]?' class="on"':'')+'>'+k[1]+'</button>'}).join('')+
+    '<span class="grow" style="text-align:right">플레이어 1 기준 <b>'+c[0]+'승 '+c[1]+'패'+(c[2]?' '+c[2]+'무':'')+'</b></span>';
+  $('dkl').innerHTML=has('d').map(function(c){return '<option value="'+esc(c.n)+'">'}).join('');
+  $('arc').innerHTML=l.map(function(a){
+    var o=a.id===openId,i=S.arc.indexOf(a);
+    return '<div class="rc"><button class="rt" data-a="'+i+'" aria-expanded="'+o+'"><b>'+esc(a.title)+'</b><span class="sc"><span class="c0">'+a.w[0]+'</span> : <span class="c1">'+a.w[1]+'</span></span><br><span class="dim">'+'<span>'+esc(sub(a))+'</span> · '+when(a.d)+' · '+Math.round(a.ms/60000)+'분</span></button>'+
+      (o?'<div class="row"><button data-k="f,'+i+'"'+(a.kind==='f'?' class="on"':'')+'>친선</button><button data-k="t,'+i+'"'+(a.kind==='t'?' class="on"':'')+'>대회</button><button data-x="'+i+'">삭제</button></div><div class="ed">'+
+        [['전적 이름',a.title],[a.n[0]+' 사용 덱',a.dk[0]],[a.n[1]+' 사용 덱',a.dk[1]]].map(function(f,j){return '<label>'+esc(f[0])+'<input data-e="'+j+','+i+'" maxlength="40" value="'+esc(f[1])+'"'+(j?' list="dkl"':'')+'></label>'}).join('')+'</div><label class="mm">메모<textarea data-n="'+i+'" maxlength="1000" rows="4">'+esc(a.memo)+'</textarea></label>':'')+'</div>';
+  }).join('')||'<div class="empty"><p><b>'+(S.arc.length?'해당하는 전적이 없습니다':'기록된 전적이 없습니다')+'</b></p><p>단판이나 매치가 끝났을 때 나오는 창에서 기록을 누르면 여기에 쌓입니다.</p></div>';
+}
+$('arc').addEventListener('change',function(e){
+  var k=e.target.getAttribute('data-e'),a,v,r;if(!k)return;k=k.split(',');a=S.arc[+k[1]];v=e.target.value.trim().slice(0,40);
+  if(k[0]==='0'){if(v)a.title=v;e.target.value=a.title}else a.dk[+k[0]-1]=v;
+  save();r=$('arc').querySelector('[data-a="'+k[1]+'"]');r.querySelector('b').textContent=a.title;r.querySelector('.dim span').textContent=sub(a);
+});
+$('arc').addEventListener('input',function(e){var n=e.target.getAttribute('data-n');if(n!==null){S.arc[+n].memo=e.target.value;save()}});
+$('rec').addEventListener('click',function(e){var b=up(e.target,'data-f',this);if(b){kf=b.getAttribute('data-f');arc()}});
+$('arc').addEventListener('click',function(e){
+  var me=this;function g(n){var b=up(e.target,n,me);return b&&b.getAttribute(n)}
+  var a=g('data-a'),k=g('data-k'),x=g('data-x'),o;
+  if(a!==null){o=S.arc[+a];openId=openId===o.id?'':o.id;arc()}
+  if(k!==null){k=k.split(',');S.arc[+k[1]].kind=k[0];save();arc()}
+
+  if(x!==null){o=S.arc[+x];ask('전적 삭제','"'+o.title+'" 전적을 지웁니다. 되돌릴 수 없습니다.',[['삭제',function(){S.arc=S.arc.filter(function(y){return y!==o});save();arc()}],['취소',null,1]])}
+});
+
+/* ---------- 설정 ---------- */
+[0,1].forEach(function(i){$('n'+i).addEventListener('change',function(){var v=this.value.trim().slice(0,16);if(v)S.names[i]=v;save();all()})});
+$('slp').addEventListener('change',function(){
+  var v=Math.round(+this.value);
+  if(v>0&&v<1000000){S.start=v;if(lastMove()<0){S.lp=[v,v];roll(0);roll(1)}save()}all();
+});
+var bip=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();bip=e});
+on('inst',function(){
+  if(bip){bip.prompt();bip=null;return}
+  var u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u),fr=window.top!==window;
+  ask('홈 화면에 바로가기 추가',ios?'1. 사파리 아래쪽이나 위쪽의 공유 버튼을 누릅니다.\n2. "홈 화면에 추가"를 고릅니다.\n3. 추가를 누르면 끝입니다.':
+    and?'1. 크롬 오른쪽 위의 ⋮ 메뉴를 엽니다. (삼성 인터넷은 아래쪽 메뉴)\n2. "홈 화면에 추가"를 고릅니다.\n3. 이름을 확인하고 추가를 누릅니다.'+(location.protocol==='file:'?'\n\n파일로 연 페이지에서는 이 메뉴가 없을 수 있습니다. 그때는 ☆로 북마크에 추가해 두세요.':''):
+    '크롬이나 엣지의 ⋮ 메뉴에서 "바로가기 만들기"를 고르세요. 주소창 왼쪽 아이콘을 바탕 화면으로 끌어다 놓아도 됩니다.'+(location.protocol==='file:'?' 이 HTML 파일의 바로가기를 바탕 화면에 만드는 방법도 있습니다.':''),[['확인',null,1]]);
+  if(fr)$('dlg').querySelector('p').appendChild(document.createTextNode('\n\nClaude 앱 안에서 보고 있다면 먼저 이 페이지의 링크를 브라우저에서 열어 주세요.'));
+});
+on('full1',function(){
+  var d=document,e=d.documentElement,q=e.requestFullscreen||e.webkitRequestFullscreen||e.webkitRequestFullScreen||e.mozRequestFullScreen,p;
+  if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
+  if(!q){toast('이 브라우저는 전체 화면을 지원하지 않습니다');return}
+  try{p=q.call(e);if(p&&p['catch'])p['catch'](function(){toast('여기서는 전체 화면을 쓸 수 없습니다')});if(p&&p.then)p.then(function(){var o=screen.orientation;if(touch&&o&&o.lock)o.lock(S.ori==='p'?'portrait-primary':'landscape-primary').then(function(){aim();save();replace2()},nop)},nop)}catch(x){toast('여기서는 전체 화면을 쓸 수 없습니다')}
+});
+var wl=null;
+function wake(say){
+  if(!navigator.wakeLock)return;
+  if(S.wake){if(!wl)navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null});if(!S.wake)l.release()},function(){if(say){S.wake=false;save();all();toast('이 환경에서는 화면 유지를 쓸 수 없습니다')}})}
+  else if(wl)wl.release();
+}
+on('wake',function(){S.wake=!S.wake;save();all();wake(true)});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){wake();tick()}});
+function info(){
+  $('sinfo').textContent=(db?'카드 '+has('c').length+'종, 덱 '+has('d').length+'개, 음악 '+M.length+'곡 저장됨':'카드 저장소를 쓸 수 없음 (창을 닫으면 사라짐)')+' · '+(lsOK?'전적 '+S.arc.length+'건 저장됨':'전적 저장 불가');
+}
+var dl=null;
+if(window.claude&&window.claude.use)try{window.claude.use('downloads').then(function(d){dl=d},nop)}catch(e){}
+on('exp',function(){
+  var parts=['{"app":"duel-lp","v":1,"state":',JSON.stringify(S),',"cards":['],i=0,btn=this;btn.disabled=true;
+  function next(){
+    if(i<C.length){var c=C[i];getImg(c.id,function(d){parts.push((i?',':'')+JSON.stringify({id:c.id,g:c.g,n:c.n,s:c.s,t:c.t,th:c.th,d:d}));i++;next()});return}
+    parts.push(']}');btn.disabled=false;
+    var n=new Date(),name='duel-backup-'+n.getFullYear()+two(n.getMonth()+1)+two(n.getDate())+'.json',b=new Blob(parts,{type:'application/json'}),a;
+    if(dl){dl.save({filename:name,data:b}).then(function(){toast('백업 파일을 저장했습니다')},function(){toast('백업 저장이 취소되었거나 실패했습니다')});return}
+    if(window.claude){toast('여기서는 백업을 저장할 수 없습니다. 내려받은 HTML 파일에서 이용하세요');return}
+    if(navigator.msSaveBlob){navigator.msSaveBlob(b,name);return}
+    a=document.createElement('a');a.href=(window.URL||window.webkitURL).createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href)},60000);toast('다운로드 폴더를 확인하세요');
+  }
+  next();
+});
+$('impf').addEventListener('change',function(){
+  var f=this.files[0],r=new FileReader();this.value='';if(!f)return;
+  r.onerror=function(){toast('파일을 읽지 못했습니다')};
+  r.onload=function(){
+    var o;try{o=JSON.parse(r.result)}catch(e){}
+    if(!o||o.app!=='duel-lp'||!Array.isArray(o.cards)){toast('이 계산기의 백업 파일이 아닙니다');return}
+    var cs=o.cards.filter(function(c){return c&&c.id&&safeImg(c.th)&&safeImg(c.d)}),ars=(o.state&&Array.isArray(o.state.arc)?o.state.arc:[]).map(norm).filter(some);
+    ask('백업 불러오기','이미지 '+cs.length+'장과 전적 '+ars.length+'건을 지금 데이터에 합칩니다. 같은 항목은 백업 내용으로 바뀝니다.',[['합치기',function(){
+      var has={},i=0,bad=0;ars.forEach(function(a){has[a.id]=1});
+      S.arc=S.arc.filter(function(a){return !has[a.id]}).concat(ars).sort(function(a,b){return b.d-a.d});save();
+      (function next(){
+        if(i>=cs.length){all();grid();toast(bad?bad+'장은 저장하지 못했습니다':'백업을 불러왔습니다');return}
+        var c=cs[i++],m={id:String(c.id),n:String(c.n).slice(0,60),s:!!c.s,t:+c.t||0,th:c.th};if(c.g==='d')m.g='d';
+        putCard(m,c.d,function(){C=C.filter(function(x){return x.id!==m.id});C.push(m);next()},function(){bad++;next()});
+      })();
+    },1],['취소']]);
+  };
+  r.readAsText(f);
+});
+on('wipe',function(){ask('모든 데이터 지우기','저장한 카드 '+has('c').length+'종, 덱 '+has('d').length+'개, 음악 '+M.length+'곡, 전적 '+S.arc.length+'건을 모두 지웁니다. 되돌릴 수 없습니다.',[['모두 지우기',function(){
+  function ok(){C=[];mem={};M=[];memA={};mstop();mpaint();S.arc=[];S.names=NAMES.slice();S.start=8000;clearMatch(0);grid();toast('모두 지웠습니다')}
+  if(db)tx('readwrite',function(a,b,t){t.objectStore('meta').clear();t.objectStore('img').clear();t.objectStore('song').clear();t.objectStore('aud').clear()},ok,function(){toast('지우지 못했습니다')},['meta','img','song','aud']);else ok();
+}],['취소',null,1]])});
+
+/* ---------- BGM 재생기 ---------- */
+var A=$('aud'),M=[],memA={},mid='',mu=null,hist=[],done=[],drag=false,mtok=0;
+function ico(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'}
+var F=' fill="currentColor"';
+$('mshuf').innerHTML=ico('<path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.500-1.700 5-4M13.500 9.500C15 8 16 7 18 7h3M18.500 4L21.500 7l-3 3M18.500 14l3 3-3 3"/>');
+$('mprev').innerHTML=ico('<path d="M6 5v14"/><path'+F+' d="M19 5v14L9 12z"/>');
+$('mnext').innerHTML=ico('<path d="M18 5v14"/><path'+F+' d="M5 5v14l10-7z"/>');
+function ms(s){s=Math.floor(s)||0;return Math.floor(s/60)+':'+two(s%60)}
+function at(id){for(var i=0;i<M.length;i++)if(M[i].id===id)return i;return -1}
+function mpaint(){
+  var p=A.paused,c=M[at(mid)];
+  $('pbt').textContent=c?c.n:M.length?'재생할 곡을 고르세요':'저장된 음악이 없습니다';
+  $('mplay').innerHTML=p?ico('<path'+F+' d="M7 4v16l13-8z"/>'):ico('<path stroke-width="5" d="M8 6v12M16 6v12"/>');
+  $('mplay').setAttribute('aria-label',p?'재생':'일시정지');
+  $('mrep').innerHTML=ico('<path d="M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3"/>')+(S.mr===2?'<em>1</em>':'');
+  var t=['반복 없음','전체 반복','한 곡 반복'][S.mr];$('mrep').title=t;$('mrep').setAttribute('aria-label',t);
+  cls($('mrep'),'on',S.mr>0);cls($('mshuf'),'on',S.ms);$('mshuf').setAttribute('aria-pressed',String(S.ms));
+  ['mplay','mprev','mnext'].forEach(function(i){$(i).disabled=!M.length});$('seek').disabled=!c;
+  $('songs').innerHTML=M.map(function(s,i){return '<div class="sg'+(s.id===mid?' cur':'')+'"><button class="t" data-s="'+i+'">'+esc(s.n)+'</button><button data-r="'+i+'">이름</button><button data-x="'+i+'">삭제</button></div>'}).join('');
+  $('bgmi').textContent=M.length?M.length+'곡 · 반복: '+t+(S.ms?' · 셔플':''):'이 기기의 음악 파일을 저장해 두고 들을 수 있습니다.';
+}
+function mtime(){
+  var d=A.duration;if(!isFinite(d))d=0;
+  $('t2').textContent=ms(d);
+  if(!drag){$('seek').value=d?A.currentTime/d*1000:0;$('t1').textContent=ms(A.currentTime)}
+}
+function go2(){var p=A.play();if(p&&p['catch'])p['catch'](function(e){if(e&&e.name==='AbortError')return;toast(e&&e.name==='NotAllowedError'?'재생 버튼을 한 번 더 눌러 주세요':'재생할 수 없는 파일입니다')})}
+function playId(id,back){
+  var k=++mtok,s=M[at(id)];if(!s)return;
+  if(mid&&mid!==id&&!back)hist.push(mid);
+  mid=id;if(done.indexOf(id)<0)done.push(id);
+  function got(b){
+    if(k!==mtok)return;if(!b){toast('음악을 불러오지 못했습니다');return}
+    if(mu)URL.revokeObjectURL(mu);mu=URL.createObjectURL(new Blob([b],{type:s.y||'audio/mpeg'}));A.src=mu;go2();mpaint();
+  }
+  if(!db){got(memA[id]);return}
+  var v=null;tx('readonly',function(a){var r=a.get(id);r.onsuccess=function(){v=r.result&&r.result.b}},function(){got(v)},function(){got(null)},['aud']);
+}
+function mnext(auto){
+  var i=at(mid),r;if(!M.length)return;
+  if(auto&&S.mr===2){A.currentTime=0;go2();return}
+  if(S.ms&&M.length>1){
+    r=M.filter(function(s){return done.indexOf(s.id)<0});
+    if(!r.length){if(auto&&!S.mr)return;done=[mid];r=M.filter(function(s){return s.id!==mid})}
+    playId(r[rnd(r.length)].id);return;
+  }
+  if(auto&&!S.mr&&i===M.length-1)return;
+  playId(M[(i+1)%M.length].id);
+}
+on('mplay',function(){if(!A.paused)A.pause();else if(mid&&A.src)go2();else playId(S.ms?M[rnd(M.length)].id:M[0].id)});
+on('mnext',function(){mnext(false)});
+on('mprev',function(){
+  if(mid&&A.currentTime>3){A.currentTime=0;return}
+  while(S.ms&&hist.length){var h=hist.pop();if(at(h)>=0){playId(h,true);return}}
+  playId(M[(Math.max(0,at(mid))-1+M.length)%M.length].id,true);
+});
+on('mshuf',function(){S.ms=!S.ms;done=mid?[mid]:[];hist=[];save();mpaint()});
+on('mrep',function(){S.mr=(S.mr+1)%3;save();mpaint()});
+A.addEventListener('ended',function(){mnext(true)});
+['play','pause','emptied'].forEach(function(n){A.addEventListener(n,mpaint)});
+['timeupdate','loadedmetadata','durationchange','emptied','seeked'].forEach(function(n){A.addEventListener(n,mtime)});
+$('seek').addEventListener('input',function(){drag=true;$('t1').textContent=ms(this.value/1000*(A.duration||0))});
+$('seek').addEventListener('change',function(){drag=false;if(isFinite(A.duration))A.currentTime=this.value/1000*A.duration});
+function vol(){A.volume=S.mv/100;$('vol').value=S.mv;$('voln').textContent=S.mv}
+$('vol').addEventListener('input',function(){S.mv=+this.value;vol()});$('vol').addEventListener('change',save);
+$('bgmf').addEventListener('change',function(){
+  var fs=[].slice.call(this.files),i=0,n=0,fail=0;this.value='';
+  (function nx(){
+    if(i>=fs.length){mpaint();if(fs.length)toast(n+'곡을 추가했습니다'+(fail?' ('+fail+'곡은 저장 공간 부족 등으로 실패)':''));return}
+    var f=fs[i++],r=new FileReader();$('bgmi').textContent='저장 중 '+i+' / '+fs.length;
+    r.onerror=function(){fail++;nx()};
+    r.onload=function(){
+      var s={id:uid(),n:f.name.replace(/\.[^.]+$/,'').slice(0,80),y:f.type,t:Date.now()+i};
+      function ok(){M.push(s);n++;nx()}
+      if(!db){memA[s.id]=r.result;ok();return}
+      tx('readwrite',function(a,b){a.put(s);b.put({id:s.id,b:r.result})},ok,function(){fail++;nx()},['song','aud']);
+    };
+    r.readAsArrayBuffer(f);
+  })();
+});
+$('songs').addEventListener('click',function(e){
+  var b=up(e.target,'data-s',this),r=up(e.target,'data-r',this),x=up(e.target,'data-x',this),s;
+  if(b){s=M[+b.getAttribute('data-s')];if(s.id===mid&&A.src){if(A.paused)go2();else A.pause()}else playId(s.id)}
+  if(r){s=M[+r.getAttribute('data-r')];ask('곡 이름 바꾸기','',[['저장',function(v){v=v.trim();if(v){s.n=v;if(db)tx('readwrite',function(a){a.put(s)},nop,nop,['song']);mpaint()}},1],['닫기']],s.n)}
+  if(x){s=M[+x.getAttribute('data-x')];ask('곡 삭제','"'+s.n+'"을(를) 이 기기의 목록에서 지웁니다.',[['삭제',function(){
+    function ok(){delete memA[s.id];M=M.filter(function(y){return y!==s});if(s.id===mid)mstop();mpaint()}
+    if(db)tx('readwrite',function(a,b){a['delete'](s.id);b['delete'](s.id)},ok,function(){toast('삭제하지 못했습니다')},['song','aud']);else ok();
+  }],['취소',null,1]])}
+});
+function mstop(){mtok++;mid='';A.pause();A.removeAttribute('src');A.load()}
+function loadM(cb){
+  if(!db){cb();return}
+  var l=[];tx('readonly',function(a){a.openCursor().onsuccess=function(e){var c=e.target.result;if(c){l.push(c.value);c['continue']()}}},function(){M=l.sort(function(a,b){return a.t-b.t});cb()},cb,['song']);
+}
+
+/* ---------- 색상, 테마, 화면 방향 ---------- */
+var COL=['#a6d8f3','#f8bfd5','#b9e4cd','#f8e6a0','#cfc2f2','#1f3a68','#7a1b3c','#1d5a4c','#17151a','#ffffff'];
+function rgb(h){return [1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function lum(h){var a=rgb(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function con(a,b){a=lum(a);b=lum(b);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
+function onc(h){return con(h,'#ffffff')>=con(h,'#111111')?'#ffffff':'#111111'}
+function legible(h,bg){ // 배경 위 글자로 읽힐 때까지 흰색이나 검은색 쪽으로 섞는다
+  var to=lum(bg)>.4?0:255,c=h,k=0;
+  while(con(c,bg)<4.6&&k<1){k+=.08;c='#'+rgb(h).map(function(v){v=Math.round(v+(to-v)*Math.min(1,k));return (v<16?'0':'')+v.toString(16)}).join('')}
+  return c;
+}
+var pal=-1; // 색상 목록이 열린 플레이어
+function look(){
+  var lt=S.ui==='l',bg=lt?'#eadfe4':'#2b2126';
+  cls(document.documentElement,'lt',lt);
+  document.querySelector('meta[name=theme-color]').content=lt?'#faf7f8':'#1f181c';
+  $('dyn').textContent=[0,1].map(function(i){return '.p'+i+'{background:'+S.col[i]+';color:'+onc(S.col[i])+'}.c'+i+'{color:'+legible(S.col[i],bg)+'}'}).join('');
+  each('.sw',function(el){
+    var p=+el.getAttribute('data-p');
+    el.innerHTML='<button class="cb" aria-expanded="'+(pal===p)+'">배경색<i style="background:'+S.col[p]+'"></i></button>'+(pal!==p?'':'<div class="so">'+COL.map(function(c){return '<button data-c="'+c+'" class="'+(c===S.col[p]?'cur':'')+'" style="background:'+c+'" aria-label="배경색 '+c+'"></button>'}).join('')+'<input type="color" id="pc'+p+'" value="'+S.col[p]+'" aria-label="플레이어 '+(p+1)+' 배경색 직접 고르기" title="직접 고르기"></div>');
+  });
+  each('[data-g]',function(el){var v=String(S[el.getAttribute('data-g')]);for(var i=0;i<el.children.length;i++)cls(el.children[i],'on',el.children[i].getAttribute('data-o')===v)});
+}
+function paintCol(p,v){if(/^#[0-9a-f]{6}$/i.test(v)){S.col[p]=v.toLowerCase();pal=-1;save();look()}}
+each('.sw',function(el){
+  var p=+el.getAttribute('data-p');
+  el.addEventListener('click',function(e){var b=up(e.target,'data-c',el);if(b)paintCol(p,b.getAttribute('data-c'));else if(up(e.target,'aria-expanded',el)){pal=pal===p?-1:p;look()}});
+  el.addEventListener('change',function(e){paintCol(p,e.target.value)});
+});
+each('[data-g]',function(el){
+  el.addEventListener('click',function(e){
+    var b=up(e.target,'data-o',el),g=el.getAttribute('data-g'),v;if(!b)return;v=b.getAttribute('data-o');
+    if(g==='ss'){S.ss=+v;save();look();if(S.ss>=0){sfx('click');setTimeout(function(){sfx('down')},300);setTimeout(function(){sfx('up')},1200)}return}
+    S[g]=v;if(g==='ori')aim();save();look();place();
+  });
+});
+
+/* 방향 고정: 브라우저가 기기를 따라 돌리면 그만큼 되돌려 그린다. 마우스를 쓰는 PC에서는 배치만 바꾼다 */
+var rot=0,touch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||(!window.matchMedia&&'ontouchstart' in window);
+function angle(){var o=window.screen&&screen.orientation;return (((o&&typeof o.angle==='number'?o.angle:+window.orientation||0)%360)+360)%360}
+function tall(){var o=window.screen&&screen.orientation;return o&&o.type?o.type.indexOf('portrait')===0:window.innerHeight>window.innerWidth}
+function aim(){S.tau=(angle()+((S.ori==='p')===tall()?0:90))%360}
+function typing(){var a=document.activeElement;return a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&!/range|file|color/.test(a.type))}
+function place(){
+  var w=window.innerWidth,h=window.innerHeight,r=$('root'),c=r.classList,t,x,y;
+  if(!typing()||(window.screen&&screen.orientation&&screen.orientation.type)){
+    rot=touch?(S.tau-angle()+360)%360:0;
+    if(touch&&((S.ori==='p')!==tall())!==(rot%180===90))rot=(S.ori==='p')!==tall()?90:0;
+  }
+  x=rot%180?h:w;y=rot%180?w:h;
+  r.style.width=rot?x+'px':'100%';r.style.height=rot?y+'px':'100%';
+  t=rot===90?'translate('+w+'px,0) rotate(90deg)':rot===180?'translate('+w+'px,'+h+'px) rotate(180deg)':rot===270?'translate(0,'+h+'px) rotate(-90deg)':'none';
+  r.style.webkitTransform=t;r.style.transform=t;
+  [['P',S.ori==='p'],['L',S.ori!=='p'],['sm',x<=430],['bg',x>=700&&y>=560],['st0',y<=520],['w5',x>=560],['w7',x>=760],['w10',x>=1000]].forEach(function(k){if(k[1])c.add(k[0]);else c.remove(k[0])});
+  fit();
+}
+function replace2(){place();setTimeout(place,250)}
+window.addEventListener('resize',place);window.addEventListener('orientationchange',replace2);
+document.addEventListener('focusout',function(){setTimeout(place,300)});
+if(window.screen&&screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',replace2);
+
+/* ---------- 화면 전환 ---------- */
+var cur='duel';
+function go(v){
+  cur=v;each('.view',function(e){cls(e,'show',e.id===v)});each('#nav button',function(b){cls(b,'cur',b.getAttribute('data-v')===v)});
+  if(v==='duel')fit();if(v==='sets')info();if(v==='logs')arc();
+}
+$('nav').addEventListener('click',function(e){var b=up(e.target,'data-v',this);if(b)go(b.getAttribute('data-v'))});
+function all(){
+  paint();cts();tps();arc();info();fit();
+  $('n0').value=S.names[0];$('n1').value=S.names[1];$('slp').value=S.start;
+  
+  $('wake').textContent='화면 켜짐 유지: '+(S.wake&&navigator.wakeLock?'켜짐':'꺼짐');cls($('wake'),'on',S.wake&&!!navigator.wakeLock);$('wake').disabled=!navigator.wakeLock;
+  $('wakeh').textContent=navigator.wakeLock?'':'이 브라우저는 지원하지 않습니다. 기기 설정에서 화면 자동 꺼짐 시간을 늘려 주세요.';
+}
+$('dice').innerHTML=die(1);$('coins').innerHTML=coin(1);
+if(S.tau<0||(S.ori==='p')===tall())aim();
+look();place();all();picker();tick();grid();vol();mpaint();wake();
+open(function(){load(function(){grid();loadM(function(){mpaint();info()})})});
+if(location.protocol==='content:')bad();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(nop,nop)}catch(e){}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+<script>if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js')['catch'](function(){})}catch(e){}</script>
+</body>
+</html>
