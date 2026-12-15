@@ -97,7 +97,7 @@ section{margin-bottom:36px}
 .r>button.op{font-size:42px}
 .r>button.g2.op2,.bg .r>button.g2.op2,.st0 .r>button.g2.op2{font-family:LP,"Arial Narrow",sans-serif;font-size:28px}.bg .r>button.g2.op2{font-size:40px}.st0 .r>button.g2.op2{font-size:22px}
 .r2{-webkit-flex:2 1 0%;flex:2 1 0%;min-height:0;display:-webkit-flex;display:flex}
-.r2>div{-webkit-flex:3 1 0%;flex:3 1 0%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.r2>div{-webkit-flex:none;flex:none;width:75%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
 .r2>button{-webkit-flex:1 1 0%;flex:1 1 0%;margin:3px;padding:0 2px;min-height:0}
 .r2>button b{display:block;font:700 42px/1 LP,sans-serif}
 .bg .r>button{font-size:46px;margin:5px}.bg .r>button.op{font-size:60px}.bg .r>button.g2,.bg .r2>button{font-size:22px}.bg .r2>button{margin:5px}.bg .r2>button b{font-size:60px}
@@ -107,6 +107,10 @@ section{margin-bottom:36px}
 .st0 #ex{-webkit-flex:1 1 0%;flex:1 1 0%;-webkit-order:1;order:1;height:44px;padding:0 12px;margin:2px 3px}
 .st0 #cx{-webkit-order:2;order:2;min-height:38px;padding:2px 24px}
 .st0 .r>button,.st0 .r2>button{margin:2px 3px}.st0 .r>button{font-size:24px}.st0 .r>button.op{font-size:30px}.st0 .r>button.g2{font-size:15px}.st0 .r2>button b{font-size:28px}
+.gl{position:relative;top:-.1em}
+#calc .r>button,#calc .r2>button{overflow:hidden;line-height:1}
+.low #ex{height:92px}
+.ing .ph{visibility:hidden}
 #logv{background:rgba(10,6,8,.5)}
 #logb{background:rgba(31,24,28,.94);border-radius:14px;width:100%;max-width:620px;max-height:100%;margin:auto;padding:14px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #logb h3,.rc h3{font-size:16px;margin:16px 0 4px}
@@ -128,12 +132,12 @@ section{margin-bottom:36px}
   <div id="calc" class="veil" role="dialog" aria-label="LP 계산기">
     <div id="ch"><span id="ct1"></span><button id="cx" class="g2">닫기</button><div id="ex" aria-live="polite"><span id="exw"><span id="exl"></span><span id="exr"></span></span></div></div>
     <div class="r"><button class="g2" data-k="C">모두 지움</button><button class="g2" data-k="B">지움</button><button class="g2" data-k="=LP" id="kset">LP 지정</button><button class="g2 op2" data-k="/" aria-label="절반">÷2</button></div>
-    <div class="r"><button class="g" data-k="7">7</button><button class="g" data-k="8">8</button><button class="g" data-k="9">9</button><button class="g op" data-k="+" id="kplus" aria-label="회복">+</button></div>
-    <div class="r"><button class="g" data-k="4">4</button><button class="g" data-k="5">5</button><button class="g" data-k="6">6</button><button class="g op" data-k="-" id="kminus" aria-label="감소">−</button></div>
+    <div class="r"><button class="g" data-k="7">7</button><button class="g" data-k="8">8</button><button class="g" data-k="9">9</button><button class="g op" data-k="+" id="kplus" aria-label="회복"><span class="gl">+</span></button></div>
+    <div class="r"><button class="g" data-k="4">4</button><button class="g" data-k="5">5</button><button class="g" data-k="6">6</button><button class="g op" data-k="-" id="kminus" aria-label="감소"><span class="gl">−</span></button></div>
     <div class="r2"><div>
       <div class="r"><button class="g" data-k="1">1</button><button class="g" data-k="2">2</button><button class="g" data-k="3">3</button></div>
       <div class="r"><button class="g" data-k="0">0</button><button class="g" data-k="00">00</button><button class="g" data-k="000">000</button></div>
-    </div><button id="eq" class="g" aria-label="계산하기"><b>=</b></button></div>
+    </div><button id="eq" class="g" aria-label="계산하기"><b class="gl">=</b></button></div>
   </div>
   <div id="logv" class="veil" role="dialog" aria-label="LP 로그"><div id="logb"><div class="row"><h2 class="grow" style="margin:4px">LP 로그</h2><button id="logx">닫기</button></div><div id="full"></div></div></div>
   <div id="pick" class="veil show" role="dialog" aria-label="단판 또는 매치 선택"><div>
@@ -521,7 +525,7 @@ function fit(){
     var b=P[i].num,w=b.clientWidth,h=b.clientHeight,n=Math.max(4,String(shown[i]).length);
     if(w&&h)b.style.fontSize=Math.max(28,Math.floor(Math.min(w*.9/(n*.5),h*1.15,560)))+'px';
   });
-  efit();
+  efit();kfit();
 }
 function show(i){P[i].num.textContent=shown[i];P[i].num.setAttribute('aria-label',S.names[i]+' LP '+S.lp[i]+', 누르면 계산기')}
 function roll(i){
@@ -554,8 +558,8 @@ function paint(){
 }
 
 /* 계산기: 기호를 먼저 고르고 숫자를 넣은 뒤 = 로 적용. T는 항 목록 {o:기호,n:숫자 문자열} */
-function copen(i){if(!S.mode)return;sfx('click');sel=i;T=[];lshut();cls($('calc'),'show',true);cpaint();$('cx').focus()}
-function cshut(){cls($('calc'),'show',false)}
+function copen(i){if(!S.mode)return;sfx('click');sel=i;T=[];lshut();cls($('calc'),'show',true);cls($('field'),'ing',true);kfit();cpaint();$('cx').focus()}
+function cshut(){cls($('calc'),'show',false);cls($('field'),'ing',false)}
 function value(){
   var v=S.lp[sel];
   T.forEach(function(t){
@@ -577,6 +581,13 @@ function efit(){ // 식을 입력칸 크기에 맞춘다
   var b=$('ex'),w=$('exw'),cs=window.getComputedStyle(b),h=b.clientHeight,m=b.clientWidth-parseFloat(cs.paddingLeft)*2,f=Math.floor(h*1.08);
   if(!h)return;w.style.fontSize=f+'px';
   if(w.offsetWidth>m)w.style.fontSize=Math.max(20,Math.floor(f*m/w.offsetWidth))+'px';
+}
+function kfit(){ // 버튼 높이에 맞춰 글자 크기를 정한다 (낮은 화면에서 글자가 밀려나지 않게)
+  each('#calc .r>button,#calc .r2>button',function(b){
+    var h=b.clientHeight,w=b.clientWidth,c=b.classList,f;if(!h)return;
+    f=c.contains('op2')?Math.min(h*.6,w*.4,44):c.contains('g2')?Math.min(h*.42,w*.2,24):b.id==='eq'?Math.min(h*.6,w*.5,72):c.contains('op')?Math.min(h*.95,w*.6,66):Math.min(h*.76,w*.5,54);
+    f=Math.max(12,Math.floor(f));b.style.fontSize=f+'px';if(b.id==='eq')b.firstChild.style.fontSize=f+'px';
+  });
 }
 function press(k){
   var l=T[T.length-1];
@@ -1103,7 +1114,7 @@ function place(){
   r.style.width=rot?x+'px':'100%';r.style.height=rot?y+'px':'100%';
   t=rot===90?'translate('+w+'px,0) rotate(90deg)':rot===180?'translate('+w+'px,'+h+'px) rotate(180deg)':rot===270?'translate(0,'+h+'px) rotate(-90deg)':'none';
   r.style.webkitTransform=t;r.style.transform=t;
-  [['P',S.ori==='p'],['L',S.ori!=='p'],['sm',x<=430],['bg',x>=700&&y>=560],['st0',y<=520],['w5',x>=560],['w7',x>=760],['w10',x>=1000]].forEach(function(k){if(k[1])c.add(k[0]);else c.remove(k[0])});
+  [['P',S.ori==='p'],['L',S.ori!=='p'],['sm',x<=430],['bg',x>=700&&y>=560],['st0',y<=520],['low',y>=560&&y<700],['w5',x>=560],['w7',x>=760],['w10',x>=1000]].forEach(function(k){if(k[1])c.add(k[0]);else c.remove(k[0])});
   fit();
 }
 function replace2(){place();setTimeout(place,250)}
