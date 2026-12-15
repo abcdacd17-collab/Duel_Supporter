@@ -451,7 +451,23 @@ document.addEventListener('visibilitychange',function(){
   if(document.hidden){if(quiet)quiet.pause();if(IOS&&ac&&ac.suspend)ac.suspend()}
   else if(ac&&ac.state!=='running'&&ac.resume)ac.resume();
 });
-function sfx(k){
+/* 주사위와 코인: 효과음 종류와 관계없이 같은 소리. 굴러가는 화면(약 0.6초)에 맞춘다 */
+function knock(c,at,v){var f=240+Math.random()*130;osc(c,at,f,f*.6,.5*v,.001,.05,0);osc(c,at,f*3.1,f*2.7,.16*v,.001,.025,0);hiss(c,at,'bandpass',2100+Math.random()*900,1500,1.4,.55*v,.001,.022,1)}
+function clink(c,at,v,d){[2637,4186,5980,7902].forEach(function(f,i){osc(c,at,f,f*.998,v*[.2,.15,.08,.04][i],.001,d*[1,.75,.5,.3][i],1)})}
+var FX={
+  dice:function(c,n){
+    var i,t;
+    for(i=0;i<7;i++)knock(c,i*.075+Math.random()*.02,.35+Math.random()*.25);
+    for(i=0;i<n;i++){t=.58+i*.045+Math.random()*.015;knock(c,t,.95);knock(c,t+.085,.4);knock(c,t+.14,.2)}
+  },
+  coin:function(c,n){
+    var i,t;
+    clink(c,0,.75,.45);
+    for(i=1;i<9;i++)osc(c,i*.06,3300+i%2*500,3200+i%2*500,.045,.004,.03,0);
+    for(i=0;i<n;i++){t=.6+i*.06;clink(c,t,.6,.22);clink(c,t+.11,.36,.16);clink(c,t+.18,.2,.12);clink(c,t+.225,.11,.1)}
+  }
+};
+function sfx(k,n){
   var A=window.AudioContext||window.webkitAudioContext,s=SND[S.ss];
   if(!s||!A)return;
   try{
@@ -459,13 +475,14 @@ function sfx(k){
     if(!ac||ac.state==='closed'){ac=new A();rig(ac)}
     if(ac.state!=='running'&&ac.resume){ // 'suspended'와 iOS의 'interrupted': 깨어난 뒤에 소리를 예약한다
       var p=ac.resume();
-      if(p&&p.then){p.then(function(){ring(k,s)},function(){});return}
+      if(p&&p.then){p.then(function(){ring(k,s,n)},function(){});return}
     }
-    ring(k,s);
+    ring(k,s,n);
   }catch(e){}
 }
-function ring(k,s){
+function ring(k,s,n){
   try{
+    if(FX[k]){FX[k](ac,n);return}
     if(k==='alarm'){for(var i=0;i<3;i++){bell(ac,i*.5,880,.28,.45);bell(ac,i*.5+.12,1174.7,.24,.5)}}
     else s[k](ac);
   }catch(e){}
@@ -695,9 +712,9 @@ function many(n,f){var a=[];while(n--)a.push(f());return a}
 function d6(){return rnd(6)+1}
 function note(m){put({k:'note',m:m});paint()}
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
-on('roll',function(){$('dres').textContent='';spin('d',function(){return many(S.nd,d6)},function(r){$('dice').innerHTML=r.map(function(n){return die(n)}).join('')},function(r){
+on('roll',function(){if(!busy.d)sfx('dice',S.nd);$('dres').textContent='';spin('d',function(){return many(S.nd,d6)},function(r){$('dice').innerHTML=r.map(function(n){return die(n)}).join('')},function(r){
   $('dres').textContent=r.length>1?'합계 '+sum(r):r[0]+'이(가) 나왔습니다';note('주사위 '+r.join(', ')+(r.length>1?' (합 '+sum(r)+')':''));})});
-on('toss',function(){$('cres').textContent='';spin('c',function(){return many(S.nc,function(){return rnd(2)})},function(r){$('coins').innerHTML=r.map(coin).join('')},function(r){
+on('toss',function(){if(!busy.c)sfx('coin',S.nc);$('cres').textContent='';spin('c',function(){return many(S.nc,function(){return rnd(2)})},function(r){$('coins').innerHTML=r.map(coin).join('')},function(r){
   var h=sum(r),t=r.length>1?'앞 '+h+' · 뒤 '+(r.length-h):h?'앞면':'뒷면';$('cres').textContent=t;note('코인 '+t);})});
 function step(id,get,set,lo,hi,unit){
   var el=$(id);el.innerHTML='<button aria-label="줄이기">−</button><b></b><button aria-label="늘리기">+</button>';
