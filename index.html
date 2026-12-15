@@ -435,12 +435,37 @@ var SND=[
    up:function(c){for(var i=0;i<9;i++)hiss(c,i*.05,'bandpass',1800+i*260,1800+i*260,5,.5,.001,.022,0);bell(c,.47,1568,.14,.7)},
    down:function(c){for(var i=0;i<9;i++)hiss(c,i*.05,'bandpass',3400-i*280,3400-i*280,5,.5,.001,.022,0);osc(c,.47,150,55,.6,.003,.28,0);hiss(c,.47,'lowpass',700,200,.7,.35,.001,.09,1)}}
 ];
+/* iOS는 무음 모드에서 Web Audio를 끈다. 음악 재생으로 분류되게 해서 들리게 한다 */
+var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),quiet=null;
+function loud(){
+  if(!IOS)return;
+  try{if(navigator.audioSession){if(navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';return}}catch(e){}
+  if(!quiet){ // audioSession이 없는 구형 iOS: 소리 없는 WAV를 반복 재생
+    var n=4000,w='RIFF'+le(36+n,4)+'WAVEfmt '+le(16,4)+le(1,2)+le(1,2)+le(8000,4)+le(8000,4)+le(1,2)+le(8,2)+'data'+le(n,4)+new Array(n+1).join('\x80');
+    quiet=document.createElement('audio');quiet.loop=true;quiet.setAttribute('playsinline','');quiet.setAttribute('x-webkit-airplay','deny');quiet.src='data:audio/wav;base64,'+btoa(w);
+  }
+  if(quiet.paused){var p=quiet.play();if(p&&p['catch'])p['catch'](function(){})}
+}
+function le(v,n){var r='';while(n--){r+=String.fromCharCode(v&255);v=v>>8}return r}
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){if(quiet)quiet.pause();if(IOS&&ac&&ac.suspend)ac.suspend()}
+  else if(ac&&ac.state!=='running'&&ac.resume)ac.resume();
+});
 function sfx(k){
   var A=window.AudioContext||window.webkitAudioContext,s=SND[S.ss];
   if(!s||!A)return;
   try{
-    if(!ac){ac=new A();rig(ac)}
-    if(ac.state==='suspended'&&ac.resume)ac.resume();
+    loud();
+    if(!ac||ac.state==='closed'){ac=new A();rig(ac)}
+    if(ac.state!=='running'&&ac.resume){ // 'suspended'와 iOS의 'interrupted': 깨어난 뒤에 소리를 예약한다
+      var p=ac.resume();
+      if(p&&p.then){p.then(function(){ring(k,s)},function(){});return}
+    }
+    ring(k,s);
+  }catch(e){}
+}
+function ring(k,s){
+  try{
     if(k==='alarm'){for(var i=0;i<3;i++){bell(ac,i*.5,880,.28,.45);bell(ac,i*.5+.12,1174.7,.24,.5)}}
     else s[k](ac);
   }catch(e){}
@@ -1040,7 +1065,7 @@ each('.sw',function(el){
 each('[data-g]',function(el){
   el.addEventListener('click',function(e){
     var b=up(e.target,'data-o',el),g=el.getAttribute('data-g'),v;if(!b)return;v=b.getAttribute('data-o');
-    if(g==='ss'){S.ss=+v;save();look();if(S.ss>=0){sfx('click');setTimeout(function(){sfx('down')},300);setTimeout(function(){sfx('up')},1200)}return}
+    if(g==='ss'){S.ss=+v;save();look();if(S.ss<0){if(quiet)quiet.pause();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(x){}}if(S.ss>=0){sfx('click');setTimeout(function(){sfx('down')},300);setTimeout(function(){sfx('up')},1200)}return}
     S[g]=v;if(g==='ori')aim();save();look();place();
   });
 });
