@@ -558,7 +558,8 @@ function paint(){
 }
 
 /* 계산기: 기호를 먼저 고르고 숫자를 넣은 뒤 = 로 적용. T는 항 목록 {o:기호,n:숫자 문자열} */
-function copen(i){if(!S.mode)return;sfx('click');sel=i;T=[];lshut();cls($('calc'),'show',true);cls($('field'),'ing',true);kfit();cpaint();$('cx').focus()}
+function minus(){return [{o:'-',n:''}]} // 기본 기호는 빼기
+function copen(i){if(!S.mode)return;sfx('click');sel=i;T=minus();lshut();cls($('calc'),'show',true);cls($('field'),'ing',true);kfit();cpaint();$('cx').focus()}
 function cshut(){cls($('calc'),'show',false);cls($('field'),'ing',false)}
 function value(){
   var v=S.lp[sel];
@@ -591,12 +592,13 @@ function kfit(){ // 버튼 높이에 맞춰 글자 크기를 정한다 (낮은 �
 }
 function press(k){
   var l=T[T.length-1];
-  if(k==='C')T=[];
+  if(k==='C')T=minus();
   else if(k==='B'){if(l){if(l.o==='/'||l.n==='')T.pop();else l.n=l.n.slice(0,-1)}}
   else if(k==='/'){if(l&&l.o!=='/'&&l.n==='')T.pop();T.push({o:'/',n:''})}
   else if(k==='-'||k==='+'||k==='=LP'){if(l&&l.o!=='/'&&l.n==='')l.o=k;else T.push({o:k,n:''})}
   else if(!l||l.o==='/')hint();
   else l.n=(l.n+k).replace(/^0+(?=\d)/,'').slice(0,6);
+  if(!T.length)T=minus();
   cpaint();
 }
 function hint(){ // 기호를 아직 안 골랐으면 글 대신 +, − 버튼을 잠깐 밝힌다
